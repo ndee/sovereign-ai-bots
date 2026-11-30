@@ -518,6 +518,29 @@ describe("commands/scan > re-review on later scans", () => {
       expect(harness.runtime.state.digest.pendingAmber).toEqual([]);
       expect(entry(harness.runtime, 10)).toMatchObject({ state: "gray", reason: "late" });
     });
+
+    it("downgrades to gray on a confident late gray", async () => {
+      const harness = setup([10]);
+      await scanAt(0);
+      expect(alertFor(harness.runtime, 10).zone).toBe("amber");
+      harness.replies.push(GRAY);
+      await scanAt(30 * MINUTE);
+      expect(alertFor(harness.runtime, 10).zone).toBe("gray");
+    });
+
+    it("keeps the raised zone when the late reply had no usable zone", async () => {
+      const harness = setup([10]);
+      await scanAt(0);
+      const { alertId } = alertFor(harness.runtime, 10);
+      expect(alertFor(harness.runtime, 10).zone).toBe("amber");
+      harness.replies.push(
+        normalizeLlmResult({ confidence: 80, reason: "Receipt.", suggested_zone: "none" }),
+      );
+      await scanAt(30 * MINUTE);
+      expect(alertFor(harness.runtime, 10).zone).toBe("amber");
+      expect(harness.runtime.state.digest.pendingAmber).toEqual([alertId]);
+      expect(entry(harness.runtime, 10)?.state).toBe("no-verdict:defaulted");
+    });
   });
 
   describe("crash and interrupt safety", () => {
