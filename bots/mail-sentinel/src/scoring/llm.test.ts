@@ -445,6 +445,68 @@ describe("scoring/llm", () => {
       });
       expect(result.zone).toBe("amber");
     });
+
+    describe("from a reply without a usable zone", () => {
+      const defaultedAt = (confidence: number, urgency: LlmResult["urgency"]): LlmResult =>
+        normalizeLlmResult({
+          confidence,
+          urgency,
+          risk_escalation: true,
+          reason: "Routine overview without anything to act on.",
+          suggested_zone: "green",
+        });
+
+      it("does not count as a confident gray at the amber confidence threshold", () => {
+        const defaulted = defaultedAt(sampleRules.zoneThresholds.amberMinConfidence, "low");
+        expect(defaulted.suggestedZone).toBe("gray");
+        expect(isDefaultedLlmResult(defaulted)).toBe(true);
+        const result = determineZone({
+          scored: relevantRiskScore,
+          policyResult: neutralPolicy,
+          llmResult: defaulted,
+          rules: sampleRules,
+        });
+        expect(result.zone).toBe("amber");
+      });
+
+      it("keeps the heuristic floor below the amber confidence threshold", () => {
+        const result = determineZone({
+          scored: relevantRiskScore,
+          policyResult: neutralPolicy,
+          llmResult: defaultedAt(sampleRules.zoneThresholds.amberMinConfidence - 1, "low"),
+          rules: sampleRules,
+        });
+        expect(result.zone).toBe("amber");
+      });
+
+      it("still reaches red on a high-confidence, non-low urgency reply", () => {
+        const result = determineZone({
+          scored: { ...relevantRiskScore, score: 12 },
+          policyResult: neutralPolicy,
+          llmResult: defaultedAt(90, "medium"),
+          rules: sampleRules,
+        });
+        expect(result.zone).toBe("red");
+      });
+
+      it("leaves a reply that named gray itself a confident gray", () => {
+        const genuine = normalizeLlmResult({
+          confidence: 90,
+          urgency: "medium",
+          risk_escalation: true,
+          reason: "Routine overview without anything to act on.",
+          suggested_zone: "gray",
+        });
+        expect(isDefaultedLlmResult(genuine)).toBe(false);
+        const result = determineZone({
+          scored: { ...relevantRiskScore, score: 12 },
+          policyResult: neutralPolicy,
+          llmResult: genuine,
+          rules: sampleRules,
+        });
+        expect(result.zone).toBe("gray");
+      });
+    });
   });
 
   it("returns amber from the no-LLM candidate branch when no rule relevance", () => {
