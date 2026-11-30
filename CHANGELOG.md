@@ -14,6 +14,13 @@ Individual bot packages (under `bots/`) carry their own version field in each
 `sovereign-bot.json`. Those versions evolve independently of this catalog-level
 version.
 
+## [2.8.1](https://github.com/ndee/sovereign-ai-bots/compare/v2.8.0...v2.8.1) (2026-11-30)
+
+
+### Bug Fixes
+
+* **mail-sentinel:** a defaulted model reply never wins as a confident gray ([#206](https://github.com/ndee/sovereign-ai-bots/issues/206)) ([54935fb](https://github.com/ndee/sovereign-ai-bots/commit/54935fb84418de1b6f264e2f448c11fd71373ee2))
+
 ## [2.8.0](https://github.com/ndee/sovereign-ai-bots/compare/v2.7.0...v2.8.0) (2026-11-25)
 
 
