@@ -99,6 +99,21 @@ const outcomes: Record<MailClass, RecallOutcome[]> = Object.fromEntries(
 
 const knownGapIds = new Set(KNOWN_GAPS.map((gap) => gap.id));
 
+const REACH_CLASSES = ["noise", "daily", "edge"] as const;
+
+// How many look-alike mails may reach the reviewer on rules alone. A rule
+// change that pushes one more over the threshold fails here; lowering a
+// ceiling after a precision gain is welcome, raising one is a decision.
+const REACH_CEILINGS: Record<(typeof REACH_CLASSES)[number], number> = {
+  noise: 1,
+  daily: 0,
+  edge: 2,
+};
+
+// More rules or heavier weights lift look-alike mails as well as signal. Growing
+// either must change these numbers in the same change, where review sees it.
+const RULES_CEILING = { count: 31, positiveWeight: 82, maxWeight: 5 } as const;
+
 const rulesText = (outcome: RecallOutcome): string =>
   outcome.matchedRuleIds.length === 0 ? "no rule matched" : outcome.matchedRuleIds.join(", ");
 
@@ -158,15 +173,29 @@ describe("rules recall over the synthetic mail set", () => {
     expect(cleared).toEqual([]);
   });
 
-  it("reports how many noise, daily and edge mails reach the reviewer", () => {
-    // Reported, not asserted: these counts are a baseline to watch while the
-    // rules change, not a contract yet.
-    const lines = (["noise", "daily", "edge"] as const).map((mailClass) => {
+  it("keeps the noise, daily and edge mails that reach the reviewer at or below their ceilings", () => {
+    const lines = REACH_CLASSES.map((mailClass) => {
       const reached = outcomes[mailClass].filter((outcome) => outcome.reachesReview);
       const names = reached.map((outcome) => `${outcome.id} (${String(outcome.score)})`);
-      return `${mailClass}: ${String(reached.length)}/${String(outcomes[mailClass].length)} reach the reviewer${names.length === 0 ? "" : ` – ${names.join(", ")}`}`;
+      return `${mailClass}: ${String(reached.length)}/${String(outcomes[mailClass].length)} reach the reviewer, ceiling ${String(REACH_CEILINGS[mailClass])}${names.length === 0 ? "" : ` – ${names.join(", ")}`}`;
     });
-    console.info(`rules recall baseline\n${lines.join("\n")}`);
-    expect(lines).toHaveLength(3);
+    console.info(`rules recall reach\n${lines.join("\n")}`);
+    const over = REACH_CLASSES.filter(
+      (mailClass) =>
+        outcomes[mailClass].filter((outcome) => outcome.reachesReview).length >
+        REACH_CEILINGS[mailClass],
+    );
+    expect(over, lines.join("\n")).toEqual([]);
+  });
+
+  it("keeps the shipped rules at or below their recorded size", () => {
+    const positiveWeight = rules.rules
+      .filter((rule) => rule.weight > 0)
+      .reduce((sum, rule) => sum + rule.weight, 0);
+    expect(rules.rules.length).toBeLessThanOrEqual(RULES_CEILING.count);
+    expect(positiveWeight).toBeLessThanOrEqual(RULES_CEILING.positiveWeight);
+    expect(Math.max(...rules.rules.map((rule) => rule.weight))).toBeLessThanOrEqual(
+      RULES_CEILING.maxWeight,
+    );
   });
 });
