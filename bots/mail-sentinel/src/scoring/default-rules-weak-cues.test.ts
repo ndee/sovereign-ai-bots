@@ -40,20 +40,32 @@ const score = (subject: string, text: string, overrides: Partial<ParsedMessage> 
   );
 
 const SOFT_REQUEST = "decision-soft-request-text";
+const CHOICE = "decision-choice-text";
 const MONEY_REQUEST = "financial-request-text";
+const MONEY_OWED = "financial-owed-text";
 const TIME_FRAME = "deadline-time-frame-text";
 const QUALITY_SUBJECT = "risk-quality-notice-subject";
 const QUALITY_BATCH = "risk-quality-batch-text";
 const QUALITY_REMEDY = "risk-quality-remedy-text";
+const CONSEQUENCE = "risk-consequence-text";
+const INCIDENT = "risk-incident-text";
+const COMPLAINT = "risk-complaint-text";
 const NEGATED_URGENCY = "negated-urgency-negative";
+const NO_ACTION = "no-action-needed-negative";
 const WEAK_CUES = [
   SOFT_REQUEST,
+  CHOICE,
   MONEY_REQUEST,
+  MONEY_OWED,
   TIME_FRAME,
   QUALITY_SUBJECT,
   QUALITY_BATCH,
   QUALITY_REMEDY,
+  CONSEQUENCE,
+  INCIDENT,
+  COMPLAINT,
 ] as const;
+const NEGATIVE_CUES = [NEGATED_URGENCY, NO_ACTION] as const;
 
 const ruleById = (id: string) => defaultRules.rules.find((rule) => rule.id === id);
 
@@ -68,8 +80,14 @@ describe("default-rules.json: weak cues stay weak", () => {
     expect(rule?.weight).toBeLessThan(defaultRules.thresholds.candidate);
   });
 
+  it.each(NEGATIVE_CUES)("ships %s as a negative rule without a category", (id) => {
+    const rule = ruleById(id);
+    expect(rule?.weight).toBeLessThan(0);
+    expect(rule?.categories ?? []).toEqual([]);
+  });
+
   it("states only what matched in every weak cue's reason", () => {
-    for (const id of [...WEAK_CUES, NEGATED_URGENCY]) {
+    for (const id of [...WEAK_CUES, ...NEGATIVE_CUES]) {
       const reason = ruleById(id)?.reason ?? "";
       expect(reason, id).toMatch(/^(?:body|subject) /);
       expect(reason.length, id).toBeLessThanOrEqual(100);
@@ -375,20 +393,31 @@ describe("default-rules.json: free relative time frames", () => {
   });
 });
 
-describe("default-rules.json: money requests without a money word in the subject", () => {
+describe("default-rules.json: money asks without a money word in the subject", () => {
   it.each([
     "Kannst du mir deinen Anteil, also 35 €, bis Ende der Woche schicken?",
     "Kannst du mir die Hälfte überweisen?",
     "Könnten Sie uns die Anzahlung bis Monatsende zahlen?",
     "Bitte 120 EUR an die Vereinskasse schicken.",
     "Wir bitten Sie, die Kaution zu begleichen.",
-    "Ihre Kaution ist bei uns noch nicht eingegangen.",
-    "Die Zahlung ist noch nicht angekommen.",
-    "Wir haben die Anzahlung noch nicht erhalten.",
-    "Die Rechnung ist noch offen.",
-    "Die Auszahlung wird zurückgehalten.",
-    "Ihre Rechnung können wir so nicht bearbeiten.",
-  ])("reads the German money request %s", (text) => {
+    "Würdest du mir die 18 Euro zukommen lassen?",
+    "Wär's möglich, dass du das diese Woche überweist?",
+    "Es wäre lieb, wenn du die 12 € rüberschicken könntest.",
+    "Überweis mir das einfach, wenn du dazu kommst.",
+    "Zahl mir den Rest bitte zurück.",
+    "Ich bräuchte die 300 zurück, die ich dir geliehen habe.",
+    "Bevor wir loslegen, benötigen wir die Abschlagszahlung.",
+    "Wir bitten Sie um eine Vorauszahlung von 30 %.",
+    "Könntest du die Zahlung bis Monatsende nachholen?",
+    "Bitte passen Sie Ihren Dauerauftrag an.",
+    "Bitte schicken Sie uns eine korrigierte Rechnung.",
+    "Wir benötigen von Ihnen noch Ihre Kontoverbindung.",
+    "Der Versand erfolgt, sobald die Restzahlung eingegangen ist.",
+    "Die Schlüssel gibt es erst nach Zahlungseingang.",
+    "Du hast noch 14 Euro Spritgeld bei mir offen.",
+    "Du bist mit der Hälfte dran.",
+    "Magst du die 9 Euro in die Teamkasse legen?",
+  ])("reads the German money ask %s", (text) => {
     expect(score("Hallo", text).matchedRuleIds).toContain(MONEY_REQUEST);
   });
 
@@ -398,15 +427,16 @@ describe("default-rules.json: money requests without a money word in the subject
     "Please transfer 40 EUR.",
     "Could you send me €25 for the tickets?",
     "Please pay the balance by Friday.",
-    "We have not yet received your balance.",
-    "Your payment has not been received.",
-    "The fee has not arrived yet.",
-    "Your payment is currently on hold.",
-    "Sorry, we can't pay your latest invoice yet.",
-    "We can’t process the invoice.",
-    "The invoice remains unpaid.",
-    "The invoice will not be paid without a PO number.",
-  ])("reads the English money request %s", (text) => {
+    "Could you pay me back for the train tickets?",
+    "If you could settle up this week, that would be great.",
+    "Would you mind chipping in for the flowers?",
+    "It would be great if you could send the 60 euros back.",
+    "Could you send the transfer again?",
+    "Please send yours by the weekend.",
+    "Please settle the open amount another way.",
+    "I'd like your half back when you can.",
+    "The renewal needs to be settled before it lapses.",
+  ])("reads the English money ask %s", (text) => {
     expect(score("Hello", text).matchedRuleIds).toContain(MONEY_REQUEST);
   });
 
@@ -414,7 +444,9 @@ describe("default-rules.json: money requests without a money word in the subject
     ["Kannst du mir die Hälfte überweisen?"],
     ["Kannst du mir die Haelfte ueberweisen?"],
     [decomposed("Kannst du mir die Hälfte überweisen?")],
-  ])("reads the money request in the umlaut spelling %s", (text) => {
+    ["Wär's möglich, dass du das überweist?"],
+    [decomposed("Wär's möglich, dass du das überweist?")],
+  ])("reads the money ask in the umlaut spelling %s", (text) => {
     expect(score("Hallo", text).matchedRuleIds).toContain(MONEY_REQUEST);
   });
 
@@ -424,25 +456,292 @@ describe("default-rules.json: money requests without a money word in the subject
     "Thank you, your payment has been received.",
     "Der Eintritt kostet 12 € pro Person.",
     "Sie müssen nichts bezahlen.",
+    "Bitte nichts überweisen, der Betrag wird abgebucht.",
     "Bitte bringt gute Laune mit.",
-  ])("does not read the receipt or price %s as a money request", (text) => {
+    "Bitte beachten Sie die neue Gebühr für Parkplätze.",
+    "Sie können die Ware innerhalb von 14 Tagen zurückgeben.",
+    "Schick mir die Fotos vom Wochenende.",
+    "Kannst du die Zahlen für das Quartal prüfen?",
+    "Wenn Sie bis Sonntag bestellen, zahlen Sie weniger.",
+  ])("does not read the receipt, price or plain request %s as a money ask", (text) => {
     expect(score("Hallo", text).matchedRuleIds).not.toContain(MONEY_REQUEST);
   });
 
-  it("keeps a money request alone below the candidate threshold", () => {
-    const scored = score("Kurs", "Die Kaution ist noch nicht eingegangen.");
+  it("keeps a money ask alone below the candidate threshold", () => {
+    const scored = score("Kurz", "Kannst du mir die Hälfte zukommen lassen?");
     expect(scored.matchedRuleIds).toEqual([MONEY_REQUEST]);
     expect(scored.candidate).toBe(false);
   });
 
-  it("lifts a money request with a time frame to a financial candidate", () => {
+  it("lifts a money ask with a time frame to a financial candidate", () => {
     const scored = score(
       "Konzert",
       "Kannst du mir deinen Anteil, also 35 €, bis Ende der Woche schicken?",
     );
-    expect(scored.matchedRuleIds).toEqual([MONEY_REQUEST, TIME_FRAME]);
+    expect(scored.matchedRuleIds).toContain(MONEY_REQUEST);
+    expect(scored.matchedRuleIds).toContain(TIME_FRAME);
     expect(scored.candidate).toBe(true);
     expect(scored.category).toBe("financial-relevance");
+  });
+
+  it("lifts a money ask next to money owed to a financial candidate", () => {
+    const scored = score("Grillabend", "Ich hab das Fleisch vorgestreckt. Überweis mir das bitte.");
+    expect(scored.matchedRuleIds).toEqual([MONEY_REQUEST, MONEY_OWED]);
+    expect(scored.candidate).toBe(true);
+    expect(scored.category).toBe("financial-relevance");
+  });
+});
+
+describe("default-rules.json: money owed, missing or on hold", () => {
+  it.each([
+    "Ihre Kaution ist bei uns noch nicht eingegangen.",
+    "Die Zahlung ist noch nicht angekommen.",
+    "Wir haben die Anzahlung noch nicht erhalten.",
+    "Die Rechnung ist noch offen.",
+    "Die Auszahlung wird zurückgehalten.",
+    "Ihre Rechnung können wir so nicht bearbeiten.",
+    "Die Differenz von 6 Euro steht noch offen.",
+    "Die Platzgebühr ist noch offen.",
+    "Du schuldest mir noch was vom Konzert.",
+    "Ich habe die Tickets vorgestreckt.",
+    "Die Lastschrift ist zurückgegangen.",
+    "Deine Kartenzahlung wurde abgelehnt.",
+    "Die Nachzahlung beträgt 210 Euro.",
+    "Die zweite Rate ist fällig geworden.",
+    "Dein Anteil wären 14 Euro.",
+    "Für dich sind das 21 Euro.",
+    "Ich bin gerade etwas knapp bei Kasse.",
+    "Wir können die Zahlung nicht freigeben, weil die Steuernummer fehlt.",
+    "Uns ist aufgefallen, dass der Ausgleich noch aussteht.",
+    "Wir haben dir zu viel erstattet.",
+    "Die Selbstbeteiligung übernimmst du.",
+  ])("reads the German money owed %s", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).toContain(MONEY_OWED);
+  });
+
+  it.each([
+    "We have not yet received your balance.",
+    "Your payment has not been received.",
+    "The fee has not arrived yet.",
+    "Your payment is currently on hold.",
+    "Sorry, we can't pay your latest invoice yet.",
+    "We can’t process the invoice.",
+    "The invoice remains unpaid.",
+    "The invoice will not be paid without a PO number.",
+    "The transfer did not come through.",
+    "Your card was declined.",
+    "You still owe me for the paint.",
+    "The remaining balance is due.",
+    "Your half is 45 euros.",
+    "I'm a bit short this month.",
+    "The PO number is missing.",
+  ])("reads the English money owed %s", (text) => {
+    expect(score("Hello", text).matchedRuleIds).toContain(MONEY_OWED);
+  });
+
+  it.each([
+    "Summe: 48,90 €. Bezahlt mit Karte.",
+    "Ihre Zahlung ist eingegangen.",
+    "Die Bootsmiete hab ich gestern bezahlt.",
+    "Der Eintritt kostet 12 € pro Person.",
+    "The shop is open until six.",
+    "Thanks for the lovely evening.",
+  ])("does not read the receipt or remark %s as money owed", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).not.toContain(MONEY_OWED);
+  });
+
+  it("keeps money owed alone below the candidate threshold", () => {
+    const scored = score("Kurs", "Die Kaution ist noch nicht eingegangen.");
+    expect(scored.matchedRuleIds).toEqual([MONEY_OWED]);
+    expect(scored.candidate).toBe(false);
+  });
+});
+
+describe("default-rules.json: a choice or a decision put to you", () => {
+  it.each([
+    "Welche Farbe nehmen wir?",
+    "Was möchtest du lieber, Kuchen oder Suppe?",
+    "Wen möchtest du für die Stelle?",
+    "Du musst noch entscheiden, ob wir verlängern.",
+    "Wir müssen entscheiden, ob wir umziehen.",
+    "Bist du dabei, ja oder nein?",
+    "Möchtest du die Moderation übernehmen?",
+    "Hätten Sie am Freitag Zeit für ein Treffen?",
+    "Nennen Sie uns Ihre bevorzugte Uhrzeit.",
+    "Wir hätten gern Ihre Zustimmung.",
+    "Ich wäre dankbar für Ihre Entscheidung.",
+    "Der Notar braucht deine Antwort.",
+    "Ein kurzes Okay genügt.",
+    "Option 1: Montag, Option 2: Mittwoch.",
+    "Variante A oder B?",
+    "Soll ich die Schrift behalten oder wechseln?",
+  ])("reads the German choice %s", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).toContain(CHOICE);
+  });
+
+  it.each([
+    "Which date would you prefer?",
+    "Which option would you choose?",
+    "Your call.",
+    "Option A or B?",
+    "Do you want the blue one or the green one?",
+    "We need to decide whether we renew.",
+    "The notary needs your signature.",
+  ])("reads the English choice %s", (text) => {
+    expect(score("Hello", text).matchedRuleIds).toContain(CHOICE);
+  });
+
+  it.each([
+    "Das war schön, oder?",
+    "Ob ich komme, weiß ich noch nicht.",
+    "Wir hatten Fisch oder Fleisch zur Auswahl.",
+    "We had tea or coffee.",
+    "Wir haben uns für Blau entschieden.",
+  ])("does not read the remark %s as a choice", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).not.toContain(CHOICE);
+  });
+
+  it("lifts a choice with a soft request to a decision candidate", () => {
+    const scored = score("Logo", "Welche Variante nehmen wir? Gib mir kurz Bescheid.");
+    expect(scored.matchedRuleIds).toEqual([SOFT_REQUEST, CHOICE]);
+    expect(scored.candidate).toBe(true);
+    expect(scored.category).toBe("decision-required");
+  });
+});
+
+describe("default-rules.json: warned consequences, incidents and complaints", () => {
+  it.each([
+    "Sonst wird der Schaden noch größer.",
+    "Andernfalls müssen wir den Vertrag kündigen.",
+    "Wenn das nicht behoben wird, suchen wir uns einen anderen Anbieter.",
+    "Wenn sich nichts ändert, werden wir den Auftrag stornieren und einen anderen Dienstleister nehmen.",
+    "Wir sehen uns nach einem anderen Lieferanten um.",
+    "Wenn die Platte stirbt, ist alles weg.",
+    "Wir kündigen Ihre Police zum Jahresende.",
+    "Sonst droht ein Bußgeld.",
+    "Wir behalten uns Schadensersatz vor.",
+    "Wir treten vom Vertrag zurück.",
+    "Ihr Zugang wird gesperrt.",
+    "Wir könnten Daten verlieren.",
+    "Bitte meldet es der Polizei.",
+    "Das Finanzamt kündigt eine Betriebsprüfung an.",
+    "Otherwise we will lose the customer.",
+    "If this isn't fixed, we'll switch to another provider.",
+    "They are moving the whole account to another agency.",
+    "Your site will be suspended.",
+    "We might lose the orders.",
+  ])("reads the consequence %s", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).toContain(CONSEQUENCE);
+  });
+
+  it.each([
+    "Sonst alles gut bei euch?",
+    "Wir müssen los, sonst verpassen wir den Zug.",
+    "Wenn du nicht kommst, ist das auch okay.",
+    "Otherwise all is well.",
+  ])("does not read the remark %s as a consequence", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).not.toContain(CONSEQUENCE);
+  });
+
+  it.each([
+    "Der Webserver ist seit heute früh nicht erreichbar.",
+    "Unser Kassensystem ist ausgefallen.",
+    "Die Datensicherung ist seit Tagen nicht durchgelaufen.",
+    "Wir sehen ungewöhnliche Zugriffe auf das Postfach.",
+    "Das Konto wurde gehackt.",
+    "Im Keller steht Wasser.",
+    "Das Rohr tropft.",
+    "Hinter dem Schrank ist Schimmel.",
+    "Es gab einen Einbruch in den Keller.",
+    "Der Hersteller hat die Produktion eingestellt.",
+    "Die Heizung fällt seit gestern Abend immer wieder aus.",
+    "Bei einem Vorfall in unserem Kundensystem wurden Daten abgerufen.",
+    "Die Feuerwehr war da.",
+    "The site has been down since this morning.",
+    "We noticed unusual sign-ins on the shared drive.",
+    "An unauthorized party gained access to the database.",
+    "The backup job has been failing for a week.",
+    "Water is dripping through the ceiling.",
+  ])("reads the incident %s", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).toContain(INCIDENT);
+  });
+
+  it.each([
+    "Ich bin bis Montag nicht erreichbar.",
+    "Wasser trinken nicht vergessen.",
+    "Das Wasser im See war kalt.",
+    "Our office is closed on Friday.",
+  ])("does not read the remark %s as an incident", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).not.toContain(INCIDENT);
+  });
+
+  it.each([
+    "Ich bin mit der Lieferung nicht zufrieden.",
+    "Das ist inakzeptabel.",
+    "Die Ware kam zum dritten Mal zu spät.",
+    "Schon wieder fehlt ein Teil.",
+    "Die Türen schließen immer noch nicht.",
+    "We are not happy with the last two deliveries.",
+    "This is the third time the order is late.",
+  ])("reads the complaint %s", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).toContain(COMPLAINT);
+  });
+
+  it("lifts an incident with a consequence to a risk candidate", () => {
+    const scored = score(
+      "Server",
+      "Der Shop ist offline. Wenn wir nicht eingreifen, verlieren wir die Bestellungen.",
+    );
+    expect(scored.matchedRuleIds).toEqual([CONSEQUENCE, INCIDENT]);
+    expect(scored.candidate).toBe(true);
+    expect(scored.category).toBe("risk-escalation");
+  });
+
+  it("lifts a complaint with a consequence to a risk candidate", () => {
+    const scored = score(
+      "Lieferungen",
+      "Zum dritten Mal kam die Ware zu spät. Wenn sich das nicht ändert, schaue ich mich nach einem anderen Anbieter um.",
+    );
+    expect(scored.matchedRuleIds).toEqual([CONSEQUENCE, COMPLAINT]);
+    expect(scored.candidate).toBe(true);
+  });
+});
+
+describe("default-rules.json: no action needed", () => {
+  it.each([
+    "Sie müssen nichts weiter tun.",
+    "Es ist nichts weiter zu tun.",
+    "Von Ihrer Seite ist nichts nötig.",
+    "Bitte nichts überweisen.",
+    "Vielen Dank für Ihre Zahlung.",
+    "Ihre Zahlung ist bei uns eingegangen.",
+    "Der Betrag wird wie gewohnt abgebucht.",
+    "Wir sind quitt.",
+    "You don't need to do anything.",
+    "No action is needed.",
+    "Nothing else is needed from you.",
+    "Thank you for your payment.",
+  ])("reads %s as no action needed", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).toContain(NO_ACTION);
+  });
+
+  it.each([
+    "Falls Sie schon gezahlt haben, ist nichts weiter zu tun.",
+    "Sollten Sie bereits überwiesen haben, müssen Sie nichts tun.",
+    "If you have paid already, no action is needed.",
+    "No action is required if you want to continue.",
+    "Sobald die Zahlung eingegangen ist, versenden wir.",
+  ])("does not read the conditional %s as no action needed", (text) => {
+    expect(score("Hallo", text).matchedRuleIds).not.toContain(NO_ACTION);
+  });
+
+  it("keeps a paid receipt that names a day out of review", () => {
+    const scored = score(
+      "Danke",
+      "Vielen Dank für Ihre Zahlung über 30 Euro heute. Sie müssen nichts weiter tun.",
+    );
+    expect(scored.matchedRuleIds).toContain(NO_ACTION);
+    expect(scored.candidate).toBe(false);
   });
 });
 
@@ -455,7 +754,6 @@ describe("default-rules.json: negated urgency", () => {
     "Ist nicht dringend.",
     "Keine Eile.",
     "Ganz ohne Eile.",
-    "Kein Stress!",
     "Nichts Dringendes.",
     "No rush.",
     "There is absolutely no rush.",
@@ -471,6 +769,9 @@ describe("default-rules.json: negated urgency", () => {
     "Das ist dringend.",
     "This is urgent.",
     "Rush order",
+    "Kein Stress, sag mir einfach kurz Bescheid.",
+    "No rush, but could you send it this week?",
+    "Keine Eile, aber bitte bis Freitag.",
   ])("does not read %s as negated urgency", (text) => {
     expect(score("Hallo", text).matchedRuleIds).not.toContain(NEGATED_URGENCY);
   });
@@ -483,8 +784,14 @@ describe("default-rules.json: negated urgency", () => {
 
   it("still lifts a real deadline that says the rest does not hurry", () => {
     const scored = score("Unterlagen", "Es eilt nicht, aber die Frist endet morgen.");
-    expect(scored.matchedRuleIds).toContain(NEGATED_URGENCY);
+    expect(scored.matchedRuleIds).not.toContain(NEGATED_URGENCY);
     expect(scored.candidate).toBe(true);
+  });
+
+  it("keeps a reading tip whose urgency is really negated out of review", () => {
+    const scored = score("Lesetipp", "Eilt wirklich nicht.");
+    expect(scored.matchedRuleIds).toContain(NEGATED_URGENCY);
+    expect(scored.candidate).toBe(false);
   });
 });
 
@@ -496,7 +803,9 @@ describe("default-rules.json: weak cues on a long body", () => {
     const chunk =
       "bitte kannst du mir den betrag 12 eur also die haelfte teilen sie uns geben sie uns " +
       "let us know could you send the deposit payment rechnung in den naechsten tagen " +
-      "ende des monats charge betroffene waere es fuer sie bis dahin, ";
+      "ende des monats charge betroffene waere es fuer sie bis dahin, " +
+      "wenn wir nicht sonst der server ist seit welche option wir muessen entscheiden ob " +
+      "sobald die zahlung du hast noch falls sie bitte nichts schon wieder oder ";
     const text = chunk.repeat(Math.ceil(200_000 / chunk.length));
     const started = performance.now();
     const scored = score("Hallo", text);

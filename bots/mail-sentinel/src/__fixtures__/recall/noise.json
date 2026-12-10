@@ -368,5 +368,134 @@
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     }
+  },
+  {
+    "id": "noise-zahlung-eingegangen-heute",
+    "why": "tempting: a payment confirmation with an amount and a day word that says nothing needs to be done",
+    "message": {
+      "uid": 2018,
+      "messageId": "<zahlung-eingegangen-heute-2018@gartenbedarf-sommer.example>",
+      "from": [
+        "Buchhaltung Gartenbedarf Sommer <buchhaltung@gartenbedarf-sommer.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Danke",
+      "date": "2026-12-08T10:10:00+01:00",
+      "text": "Guten Tag,\n\nvielen Dank für Ihre Zahlung über 64,90 € von heute. Sie müssen nichts weiter tun.\n\nIhr Gartenbedarf Sommer",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Buchhaltung Gartenbedarf Sommer <buchhaltung@gartenbedarf-sommer.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Danke"
+        },
+        {
+          "key": "Date",
+          "value": "Tue, 08 Dec 2026 10:10:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<zahlung-eingegangen-heute-2018@gartenbedarf-sommer.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "noise-beitrag-wie-gewohnt",
+    "why": "tempting: a club note that the annual fee is collected as usual",
+    "message": {
+      "uid": 2019,
+      "messageId": "<beitrag-wie-gewohnt-2019@tv-musterstadt.example>",
+      "from": [
+        "Kasse Turnverein Musterstadt <kasse@tv-musterstadt.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Neues aus dem Verein",
+      "date": "2026-12-08T18:00:00+01:00",
+      "text": "Liebe Mitglieder,\n\nder Jahresbeitrag von 72 Euro wird wie gewohnt im Januar abgebucht. Das Wintertraining beginnt am Montag in der kleinen Halle.\n\nEuer Vorstand",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Kasse Turnverein Musterstadt <kasse@tv-musterstadt.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Neues aus dem Verein"
+        },
+        {
+          "key": "Date",
+          "value": "Tue, 08 Dec 2026 18:00:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<beitrag-wie-gewohnt-2019@tv-musterstadt.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "noise-sag-einfach-bescheid-angebot",
+    "why": "tempting: a casual offer with 'sag einfach Bescheid' and a negated urgency",
+    "message": {
+      "uid": 2020,
+      "messageId": "<sag-einfach-bescheid-angebot-2020@post-musterstadt.example>",
+      "from": [
+        "Ole Brandt <ole.brandt@post-musterstadt.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Fotos vom Ausflug",
+      "date": "2026-12-09T21:00:00+01:00",
+      "text": "Hallo zusammen,\n\nich hab die Fotos vom Ausflug sortiert. Wer welche haben will, sagt einfach Bescheid, das eilt aber nicht.\n\nOle",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Ole Brandt <ole.brandt@post-musterstadt.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Fotos vom Ausflug"
+        },
+        {
+          "key": "Date",
+          "value": "Wed, 09 Dec 2026 21:00:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<sag-einfach-bescheid-angebot-2020@post-musterstadt.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
   }
 ]

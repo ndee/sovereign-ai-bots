@@ -755,5 +755,430 @@
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     }
+  },
+  {
+    "id": "signal-auslage-bootstour",
+    "why": "informal money ask between friends: someone paid upfront and asks for a share back, no amount word in the subject",
+    "message": {
+      "uid": 1037,
+      "messageId": "<auslage-bootstour-1037@post-musterstadt.example>",
+      "from": [
+        "Jannik Weber <jannik.weber@post-musterstadt.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Bootstour",
+      "date": "2026-12-08T19:20:00+01:00",
+      "text": "Hey,\n\nwar ein super Tag auf dem See! Die Leihgebühr für das Boot hab ich vorgestreckt, zusammen 64 Euro. Würdest du mir deine Hälfte zukommen lassen, wenn du dazu kommst?\n\nGruß\nJannik",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Jannik Weber <jannik.weber@post-musterstadt.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Bootstour"
+        },
+        {
+          "key": "Date",
+          "value": "Tue, 08 Dec 2026 19:20:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<auslage-bootstour-1037@post-musterstadt.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "signal-kartenzahlung-abgelehnt-werkstatt",
+    "why": "German note that a card payment was declined, with a request to pay another way",
+    "message": {
+      "uid": 1038,
+      "messageId": "<kartenzahlung-abgelehnt-werkstatt-1038@atelierhaus-nord.example>",
+      "from": [
+        "Empfang Atelierhaus Nord <empfang@atelierhaus-nord.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Dein Platz im Atelier",
+      "date": "2026-12-08T09:05:00+01:00",
+      "text": "Hallo,\n\nleider wurde deine Kartenzahlung für den Arbeitsplatz im Dezember abgelehnt. Könntest du die 160 € bitte per Überweisung nachholen? Sonst müssen wir den Platz zum Monatsende freigeben.\n\nViele Grüße\nEmpfang Atelierhaus Nord",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Empfang Atelierhaus Nord <empfang@atelierhaus-nord.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Dein Platz im Atelier"
+        },
+        {
+          "key": "Date",
+          "value": "Tue, 08 Dec 2026 09:05:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<kartenzahlung-abgelehnt-werkstatt-1038@atelierhaus-nord.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "signal-restzahlung-vor-abholung",
+    "why": "supplier releases goods only after the remaining payment, subject without a money word",
+    "message": {
+      "uid": 1039,
+      "messageId": "<restzahlung-vor-abholung-1039@holzwerkstatt-brandner.example>",
+      "from": [
+        "Holzwerkstatt Brandner <info@holzwerkstatt-brandner.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Ihr Esstisch",
+      "date": "2026-12-09T11:40:00+01:00",
+      "text": "Guten Tag,\n\nIhr Esstisch ist fertig und steht zur Abholung bereit. Die Übergabe erfolgt gegen die Restzahlung von 1.240 Euro, wie im Angebot vereinbart.\n\nMit freundlichen Grüßen\nHolzwerkstatt Brandner",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Holzwerkstatt Brandner <info@holzwerkstatt-brandner.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Ihr Esstisch"
+        },
+        {
+          "key": "Date",
+          "value": "Wed, 09 Dec 2026 11:40:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<restzahlung-vor-abholung-1039@holzwerkstatt-brandner.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "signal-share-of-the-van-english",
+    "why": "English ask to pay back a share, no subject, polite and indirect",
+    "message": {
+      "uid": 1040,
+      "messageId": "<share-of-the-van-english-1040@mailbox.example>",
+      "from": [
+        "Robin Hale <robin.hale@mailbox.example>"
+      ],
+      "to": [
+        "recipient@mailbox.example"
+      ],
+      "date": "2026-12-09T20:15:00+01:00",
+      "text": "Hi,\n\nthe van hire for the move came to 180 euros and I covered it for both of us. If you could send your half over at some point this month, that would be great.\n\nCheers,\nRobin",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Robin Hale <robin.hale@mailbox.example>"
+        },
+        {
+          "key": "To",
+          "value": "recipient@mailbox.example"
+        },
+        {
+          "key": "Date",
+          "value": "Wed, 09 Dec 2026 20:15:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<share-of-the-van-english-1040@mailbox.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "signal-rechnung-gesperrt-steuernummer",
+    "why": "accounts department blocks an invoice until a tax number is added",
+    "message": {
+      "uid": 1041,
+      "messageId": "<rechnung-gesperrt-steuernummer-1041@seewerk.example>",
+      "from": [
+        "Kreditorenbuchhaltung Seewerk <kreditoren@seewerk.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Rückfrage zu Ihrem Auftrag",
+      "date": "2026-12-09T08:30:00+01:00",
+      "text": "Sehr geehrte Damen und Herren,\n\nIhre Rechnung zum Auftrag 7731 können wir leider nicht freigeben, weil die Steuernummer fehlt. Bitte senden Sie uns eine korrigierte Rechnung.\n\nMit freundlichen Grüßen\nKreditorenbuchhaltung Seewerk",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Kreditorenbuchhaltung Seewerk <kreditoren@seewerk.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Rückfrage zu Ihrem Auftrag"
+        },
+        {
+          "key": "Date",
+          "value": "Wed, 09 Dec 2026 08:30:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<rechnung-gesperrt-steuernummer-1041@seewerk.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "signal-variante-waehlen-du",
+    "why": "informal choice put to the owner with a soft request, no decision word in the subject",
+    "message": {
+      "uid": 1042,
+      "messageId": "<variante-waehlen-du-1042@post-musterstadt.example>",
+      "from": [
+        "Lea Hoffmann <lea.hoffmann@post-musterstadt.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Re: Einladungskarten",
+      "date": "2026-12-09T17:45:00+01:00",
+      "text": "Hi,\n\ndie Druckerei hat zwei Papiersorten geschickt, matt und glänzend. Welche nehmen wir? Gib mir kurz Bescheid, dann bestelle ich.\n\nLea",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Lea Hoffmann <lea.hoffmann@post-musterstadt.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Re: Einladungskarten"
+        },
+        {
+          "key": "Date",
+          "value": "Wed, 09 Dec 2026 17:45:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<variante-waehlen-du-1042@post-musterstadt.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "signal-notary-needs-answer-english",
+    "why": "English decision the sender cannot proceed without",
+    "message": {
+      "uid": 1043,
+      "messageId": "<notary-needs-answer-english-1043@price-advisory.example>",
+      "from": [
+        "Owen Price <owen.price@price-advisory.example>"
+      ],
+      "to": [
+        "recipient@mailbox.example"
+      ],
+      "subject": "Next steps",
+      "date": "2026-12-10T10:00:00+01:00",
+      "text": "Hello,\n\nwe can renew the agreement for one or two years. Which option would you prefer? The notary needs your answer before he can book the appointment.\n\nBest,\nOwen",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Owen Price <owen.price@price-advisory.example>"
+        },
+        {
+          "key": "To",
+          "value": "recipient@mailbox.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Next steps"
+        },
+        {
+          "key": "Date",
+          "value": "Thu, 10 Dec 2026 10:00:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<notary-needs-answer-english-1043@price-advisory.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "signal-server-offline-verlust",
+    "why": "IT incident with a warned loss, subject without an alarm word",
+    "message": {
+      "uid": 1044,
+      "messageId": "<server-offline-verlust-1044@ernst-it.example>",
+      "from": [
+        "Niklas Ernst <niklas.ernst@ernst-it.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Shop",
+      "date": "2026-12-10T07:55:00+01:00",
+      "text": "Hi,\n\nder Webserver ist seit heute Nacht nicht erreichbar, der Shop zeigt nur eine Fehlerseite. Wenn wir das nicht schnell beheben, verlieren wir die Bestellungen vom Wochenende.\n\nNiklas",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Niklas Ernst <niklas.ernst@ernst-it.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Shop"
+        },
+        {
+          "key": "Date",
+          "value": "Thu, 10 Dec 2026 07:55:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<server-offline-verlust-1044@ernst-it.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "signal-kunde-unzufrieden-wechsel",
+    "why": "escalating customer complaint that threatens to change supplier",
+    "message": {
+      "uid": 1045,
+      "messageId": "<kunde-unzufrieden-wechsel-1045@cafe-lindenbluete.example>",
+      "from": [
+        "Café Lindenblüte <info@cafe-lindenbluete.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Unsere Bestellungen",
+      "date": "2026-12-10T12:20:00+01:00",
+      "text": "Hallo Herr Krause,\n\nich bin mit den Lieferungen nicht mehr zufrieden. Zum dritten Mal fehlten Teile der Bestellung. Wenn sich das nicht ändert, sehe ich mich nach einem anderen Lieferanten um.\n\nGruß\nAnna Berg",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Café Lindenblüte <info@cafe-lindenbluete.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Unsere Bestellungen"
+        },
+        {
+          "key": "Date",
+          "value": "Thu, 10 Dec 2026 12:20:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<kunde-unzufrieden-wechsel-1045@cafe-lindenbluete.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "signal-wasser-im-keller-feuerwehr",
+    "why": "neighbour reports water in the cellar and asks for quick action",
+    "message": {
+      "uid": 1046,
+      "messageId": "<wasser-im-keller-feuerwehr-1046@post-musterstadt.example>",
+      "from": [
+        "Hausgemeinschaft Ahornweg <haus.ahornweg@post-musterstadt.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Keller",
+      "date": "2026-12-10T06:40:00+01:00",
+      "text": "Hallo,\n\nim Keller steht Wasser, vermutlich ist die Pumpe ausgefallen. Bitte kümmern Sie sich schnell darum, sonst wird der Schaden an den Abteilen noch größer.\n\nNachbarin aus dem Erdgeschoss",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Hausgemeinschaft Ahornweg <haus.ahornweg@post-musterstadt.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Keller"
+        },
+        {
+          "key": "Date",
+          "value": "Thu, 10 Dec 2026 06:40:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<wasser-im-keller-feuerwehr-1046@post-musterstadt.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
   }
 ]

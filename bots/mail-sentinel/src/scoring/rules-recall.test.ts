@@ -112,7 +112,7 @@ const REACH_CEILINGS: Record<(typeof REACH_CLASSES)[number], number> = {
 
 // More rules or heavier weights lift look-alike mails as well as signal. Growing
 // either must change these numbers in the same change, where review sees it.
-const RULES_CEILING = { count: 25, positiveWeight: 72, maxWeight: 5 } as const;
+const RULES_CEILING = { count: 31, positiveWeight: 82, maxWeight: 5 } as const;
 
 const rulesText = (outcome: RecallOutcome): string =>
   outcome.matchedRuleIds.length === 0 ? "no rule matched" : outcome.matchedRuleIds.join(", ");

@@ -218,5 +218,91 @@
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     }
+  },
+  {
+    "id": "daily-abendessen-teuer",
+    "why": "personal note that mentions an amount per person and a weekday, but asks for nothing",
+    "message": {
+      "uid": 3011,
+      "messageId": "<abendessen-teuer-3011@post-musterstadt.example>",
+      "from": [
+        "Mia Lorenz <mia.lorenz@post-musterstadt.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Grüße von der Küste",
+      "date": "2026-12-09T22:10:00+01:00",
+      "text": "Hallo aus dem Norden! Gestern waren wir essen, rund 40 Euro pro Person, aber es hat sich gelohnt. Am Dienstag fahren wir zurück. Mia",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Mia Lorenz <mia.lorenz@post-musterstadt.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Grüße von der Küste"
+        },
+        {
+          "key": "Date",
+          "value": "Wed, 09 Dec 2026 22:10:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<abendessen-teuer-3011@post-musterstadt.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
+  },
+  {
+    "id": "daily-geschenk-gekauft",
+    "why": "personal note that mentions money spent and a day, nothing owed",
+    "message": {
+      "uid": 3012,
+      "messageId": "<geschenk-gekauft-3012@post-musterstadt.example>",
+      "from": [
+        "Mia Lorenz <mia.lorenz@post-musterstadt.example>"
+      ],
+      "to": [
+        "empfaenger@post.example"
+      ],
+      "subject": "Geschenk",
+      "date": "2026-12-10T19:30:00+01:00",
+      "text": "Ich hab heute das Geschenk für Opa besorgt, hat 30 Euro gekostet und ist von mir. Er wird sich freuen. Bis bald, Mia",
+      "headers": [
+        {
+          "key": "From",
+          "value": "Mia Lorenz <mia.lorenz@post-musterstadt.example>"
+        },
+        {
+          "key": "To",
+          "value": "empfaenger@post.example"
+        },
+        {
+          "key": "Subject",
+          "value": "Geschenk"
+        },
+        {
+          "key": "Date",
+          "value": "Thu, 10 Dec 2026 19:30:00 +0100"
+        },
+        {
+          "key": "Message-ID",
+          "value": "<geschenk-gekauft-3012@post-musterstadt.example>"
+        },
+        {
+          "key": "Content-Type",
+          "value": "text/plain; charset=utf-8"
+        }
+      ]
+    }
   }
 ]
