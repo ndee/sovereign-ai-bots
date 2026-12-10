@@ -52,6 +52,16 @@
       "reason": "body asks for a reply or a call back"
     },
     {
+      "id": "decision-soft-request-text",
+      "field": "text",
+      "pattern": "\\b(?:(?:geben|gib|gebt|sag|sage|sagen|sagt)\\s+(?:sie\\s+)?(?:mir|uns)\\s+(?:[a-z0-9.,]+\\s+){0,8}?bescheid|(?:sag|sage|sagen\\s+sie|sagt)\\s+(?:mir|uns)[\\s,]+(?:[a-z0-9.,]+\\s+){0,8}?(?:ob|welche[nrs]?|wann|wie\\s+viele)\\b|(?:teilen|teile|teilt)\\s+(?:sie\\s+)?(?:mir|uns)\\s+(?:[a-z0-9.,]+\\s+){0,10}?mit\\b|(?:lassen\\s+sie|lass|lasst)\\s+(?:mich|uns)\\s+(?:[a-z0-9.,]+\\s+){0,6}?wissen|(?:kannst\\s+du|koenntest\\s+du|koennen\\s+sie|koennten\\s+sie|koennt\\s+ihr|koenntet\\s+ihr)\\s+(?:mir|uns)\\s+(?:[a-z0-9.,]+\\s+){0,6}?(?:sagen|mitteilen|bescheid\\s+geben)|(?:kannst\\s+du\\s+dich|koenntest\\s+du\\s+dich|koennen\\s+sie\\s+sich|koennten\\s+sie\\s+sich|koennt\\s+ihr\\s+euch)\\s+(?:[a-z0-9.,]+\\s+){0,5}?melden|(?<!fragen\\s)(?<!fragen,\\s)melden\\s+sie\\s+sich\\s+(?:bitte\\s+|doch\\s+|kurz\\s+)*bei\\s+(?:mir|uns)|(?:rufen\\s+sie\\s+(?:mich|uns)|ruf\\s+(?:mich|uns)|ruft\\s+(?:mich|uns))\\s+(?:[a-z0-9.,]+\\s+){0,4}?(?:an|zurueck)\\b|(?:haetten\\s+sie|haettest\\s+du|haettet\\s+ihr)\\s+(?:grundsaetzlich\\s+|generell\\s+|eventuell\\s+|denn\\s+)?interesse|waere\\s+(?:[a-z]+\\s+){0,6}?(?:fuer\\s+(?:sie|dich|euch)\\s+)?(?:grundsaetzlich\\s+)?(?:machbar|in\\s+ordnung|denkbar|vorstellbar|interessant)|(?:ueber|uber|auf)\\s+(?:eine|ihre|deine|eure)\\s+(?:kurze\\s+|baldige\\s+)?(?:rueckmeldung|antwort)\\s+(?:sehr\\s+)?freuen|freue[nr]?\\s+(?:uns|mich)\\s+(?:sehr\\s+)?(?:ueber|auf)\\s+(?:eine|ihre|deine|eure)\\s+(?:kurze\\s+|baldige\\s+)?(?:rueckmeldung|antwort)|von\\s+(?:ihnen|dir|euch)\\s+(?:zu\\s+)?hoeren|(?:eine\\s+)?(?:kurze\\s+)?(?:antwort|rueckmeldung)\\s+(?:[a-z0-9.,]+\\s+){0,5}?(?:waere|ist)\\s+(?:sehr\\s+)?hilfreich|(?:eine\\s+)?kurze\\s+(?:antwort|rueckmeldung|nachricht)\\s+(?:genuegt|reicht)|was\\s+(?:wuerdest\\s+du|wuerden\\s+sie|wuerdet\\s+ihr)\\s+(?:[a-z]+\\s+){0,2}?(?:nehmen|waehlen|empfehlen|bevorzugen)|welche\\s+(?:[a-z]+\\s+){0,3}?(?:ihnen|dir|euch)\\s+(?:lieber|besser)|(?:let|tell)\\s+(?:me|us)\\s+know\\s+(?!if\\s+(?:you\\s+)?(?:have|need|there|anything|any)\\b)(?:(?:[a-z0-9.,]+\\s+){0,3}?)(?:whether|which|if|how\\s+many|how\\s+much|when|what|by|before|within)\\b|please\\s+let\\s+(?:me|us)\\s+know(?!\\s+if\\s+(?:you\\s+)?(?:have|need|there|anything|any)\\b)|(?:could|can|would)\\s+you\\s+(?:please\\s+)?(?:let\\s+(?:me|us)\\s+know|tell\\s+(?:me|us)|get\\s+back\\s+to\\s+(?:me|us)|confirm|decide)|(?:a\\s+)?(?:quick|short|brief)\\s+(?:reply|answer|response)\\s+(?:is|would\\s+be)\\s+(?:enough|fine|helpful|great)|(?:i|we)(?:\\s+would|['\u2019]d)\\s+appreciate\\s+(?:a\\s+|your\\s+)?(?:quick\\s+|short\\s+)?(?:reply|answer|response|decision)|(?:would|is)\\s+(?:this|that|it|something\\s+like\\s+(?:this|that))\\s+(?:be\\s+)?of\\s+interest|(?:are|would)\\s+you\\s+(?:be\\s+)?(?:interested|open)\\s+(?:in|to)\\b|hear(?:ing)?\\s+(?:back\\s+)?from\\s+you\\s+(?:before|by|within|soon)|which\\s+(?:[a-z]+\\s+){0,3}?(?:would\\s+you|do\\s+you)\\s+(?:prefer|choose|pick|go\\s+for)|please\\s+advise)\\b",
+      "weight": 2,
+      "categories": [
+        "decision-required"
+      ],
+      "reason": "body asks you to reply, get in touch or choose, in softer words"
+    },
+    {
       "id": "financial-invoice-subject",
       "field": "subject",
       "pattern": "\\b(?:[a-z]*(?<!be)rechnung(?:en)?|invoice|angebot|offer|[a-z]*zahlung[a-z]*|payment|[a-z]*vertrag[a-z]*|contract|preis|[a-z]*(?:miet|preis|beitrags|tarif|gebuehren|entgelt|pacht|abschlags)(?:erhoehung|anpassung|aenderung)[a-z]*|(?:rent|price|fee|tariff|premium)\\s+(?:increase|change|adjustment|review)s?|(?:lease|tenancy)\\s+(?:agreement|renewal|amendment|extension)|changes?\\s+to\\s+your\\s+(?:contract|agreement|lease|tariff|plan)|price|renewal|renewed|abonnement|subscription|[a-z]*mahnung)\\b",
@@ -80,6 +90,16 @@
         "financial-relevance"
       ],
       "reason": "body announces a rent, price, fee or terms change"
+    },
+    {
+      "id": "financial-request-text",
+      "field": "text",
+      "pattern": "\\b(?:(?:kannst\\s+du|koenntest\\s+du|koennen\\s+sie|koennten\\s+sie|wuerden\\s+sie|koennt\\s+ihr|bitte|bitten\\s+(?:sie|dich|euch|wir)|could\\s+you|can\\s+you|would\\s+you|please)[\\s,]+(?:[a-z0-9.,]+\\s+){0,8}?(?:\\d[\\d.,]*\\s?(?:eur|euro|usd|gbp|chf)\\b|\\d[\\d.,]*\\s?\u20ac|\u20ac\\s?\\d[\\d.,]*|(?:den|die|das|deine|ihre|eure|the|your)\\s+(?:[a-z]+\\s+)?(?:betrag|summe|haelfte|anteil|restbetrag|anzahlung|kaution|nachzahlung|vorschuss|deposit|balance|amount|share|half|fee)\\b)[\\s,.]*(?:[a-z0-9.,]+\\s+){0,6}?(?:ueberweisen|zahlen|bezahlen|begleichen|schicken|senden|erstatten|ausgleichen|send|pay|transfer|wire|settle)\\b|(?:could\\s+you|can\\s+you|would\\s+you|please)\\s+(?:send|pay|transfer|wire|settle)\\s+(?:me|us)?\\s*(?:the\\s+|your\\s+)?(?:[a-z]+\\s+){0,2}?(?:\\d[\\d.,]*\\s?(?:eur|euro|usd|gbp|chf)\\b|\\d[\\d.,]*\\s?\u20ac|\u20ac\\s?\\d[\\d.,]*|deposit\\b|balance\\b|share\\b|half\\b)|(?:schick|schicke|ueberweis|ueberweise|zahl|zahle)\\s+(?:mir|uns)\\s+(?:bitte\\s+|doch\\s+|noch\\s+)*(?:[a-z0-9.,]+\\s+){0,3}?(?:\\d[\\d.,]*\\s?(?:eur|euro|usd|gbp|chf)\\b|\\d[\\d.,]*\\s?\u20ac|\u20ac\\s?\\d[\\d.,]*|(?:den|die|das|deine[nr]?|ihre[nr]?|eure[nr]?)\\s+(?:[a-z]+\\s+)?(?:betrag|summe|haelfte|anteil|teil|restbetrag|anzahlung|kaution)\\b)|(?:rechnung|betrag|zahlung|invoice|payment|balance)\\s+(?:ist|is|remains|bleibt)\\s+(?:noch\\s+|still\\s+)?(?:offen|unbezahlt|unpaid)\\b|(?:anzahlung|kaution|zahlung|betrag|deposit|payment|amount|balance|fee)\\s+(?:[a-z0-9.,]+\\s+){0,6}?(?:noch\\s+nicht|nicht)\\s+(?:bei\\s+uns\\s+)?(?:eingegangen|angekommen|erhalten|bekommen|bezahlt|beglichen|ueberwiesen)|(?:noch\\s+nicht|not\\s+yet)\\s+(?:den|die|das|the|your|received\\s+the|receive\\s+the|erhalten|bekommen)?\\s*(?:[a-z0-9.,]+\\s+){0,2}?(?:anzahlung|kaution|zahlung|deposit|payment|balance)|(?:deposit|payment|amount|balance|fee)\\s+(?:[a-z0-9.,]+\\s+){0,3}?(?:has|have)\\s+not\\s+(?:yet\\s+)?(?:been\\s+)?(?:received|paid|reached\\s+us|arrived)|(?:payment|zahlung|auszahlung)\\s+(?:[a-z0-9.,]+\\s+){0,3}?(?:on\\s+hold|zurueckgehalten|angehalten|blockiert)|(?:cannot|can['\u2019]t|can\\s+not|unable\\s+to)\\s+(?:process|pay|settle)\\s+(?:your|the)\\s+(?:last\\s+|latest\\s+|recent\\s+)?invoice|(?:rechnung|invoice)\\s+(?:[a-z0-9.,]+\\s+){0,4}?(?:nicht\\s+(?:bearbeiten|anweisen|begleichen|bezahlen)|not\\s+be\\s+(?:processed|paid)))\\b",
+      "weight": 2,
+      "categories": [
+        "financial-relevance"
+      ],
+      "reason": "body asks for a payment, or says a payment is missing or on hold"
     },
     {
       "id": "risk-escalation-subject",
@@ -122,6 +142,13 @@
       "reason": "body names a day such as today, tomorrow, or a weekday"
     },
     {
+      "id": "deadline-time-frame-text",
+      "field": "text",
+      "pattern": "\\b(?:(?:bis|spaetestens|vor)\\s+(?:spaetestens\\s+)?(?:zum\\s+)?(?:ende|mitte|anfang)\\s+(?:der\\s+|dieser\\s+|des\\s+|dieses\\s+)?(?:naechste[nr]?\\s+|kommende[nr]?\\s+|laufende[nr]?\\s+)?(?:woche|monats?|quartals?|jahres)|bis\\s+(?:zum\\s+)?(?:monats|wochen|quartals|jahres)ende|(?:innerhalb|binnen)\\s+(?:der\\s+naechsten\\s+|der\\s+kommenden\\s+|von\\s+|eines\\s+|einer\\s+)?(?:[a-z0-9]+\\s+)?(?:tag(?:e|en)?|woche(?:n)?|monat(?:e|en|s)?|stunden)|bis\\s+dahin\\s+(?!(?:alles|liebe|viele|schoene|gute|gruss|gruesse|lg)\\b)(?=[a-z])|zeitnah|baldmoeglichst|schnellstmoeglich|moeglichst\\s+bald|so\\s+bald\\s+wie\\s+moeglich|(?:by|until|before)\\s+(?:the\\s+)?(?:end|middle)\\s+of\\s+(?:the\\s+|this\\s+|next\\s+)?(?:week|month|quarter)|(?:by|until|before)\\s+(?:mid|early|late)[- ]?next\\s+(?:week|month)|by\\s+next\\s+(?:week|month)|within\\s+(?:the\\s+next\\s+)?(?:[a-z0-9]+\\s+)?(?:day|week|month|hour)s?|as\\s+soon\\s+as\\s+possible|at\\s+your\\s+earliest\\s+convenience|before\\s+then|(?:antwort|rueckmeldung|bescheid|nachricht|entscheidung|zusage|zahlung|zahlungslauf|ueberweisung|betrag|reply|answer|response|decision|payment|transfer)[\\s,.]+(?:[a-z0-9.,]+\\s+){0,3}?(?:in\\s+den\\s+(?:naechsten|kommenden)\\s+(?:[a-z0-9]+\\s+)?(?:tagen|wochen)|(?:zum\\s+)?ende\\s+(?:des|dieses|naechsten|kommenden)\\s+(?:monats|quartals|jahres)|noch\\s+(?:in\\s+)?diese[rn]?\\s+woche|(?:in|over)\\s+the\\s+(?:next|coming)\\s+(?:couple\\s+of\\s+|few\\s+)?(?:[a-z0-9]+\\s+)?(?:days|weeks)|at\\s+the\\s+end\\s+of\\s+(?:the\\s+|this\\s+|next\\s+)?(?:week|month|quarter))|(?:in\\s+den\\s+(?:naechsten|kommenden)\\s+(?:[a-z0-9]+\\s+)?(?:tagen|wochen)|(?:zum\\s+)?ende\\s+(?:des|dieses|naechsten|kommenden)\\s+(?:monats|quartals|jahres)|noch\\s+(?:in\\s+)?diese[rn]?\\s+woche|(?:in|over)\\s+the\\s+(?:next|coming)\\s+(?:couple\\s+of\\s+|few\\s+)?(?:[a-z0-9]+\\s+)?(?:days|weeks)|at\\s+the\\s+end\\s+of\\s+(?:the\\s+|this\\s+|next\\s+)?(?:week|month|quarter))[\\s,.]+(?:[a-z0-9.,]+\\s+){0,4}?(?:antworten|melden|bescheid|zurueckmelden|entscheiden|zahlen|ueberweisen|mitteilen|zusagen|reply|respond|decide|pay|hear|know|confirm))\\b",
+      "weight": 2,
+      "reason": "body sets a time frame such as by the end of the week or within two weeks"
+    },
+    {
       "id": "risk-defect-text",
       "field": "text",
       "pattern": "\\b(?:defekt[a-z]*|[a-z]*maengel[a-z]*|mangelhaft[a-z]*|[a-z]*stoerung(?:en|smeldung(?:en)?)?|beschaedig[a-z]*|kaputt[a-z]*|[a-z]+schaden|schadens(?:fall|meldung|anzeige)|reklamation(?:en)?|undicht[a-z]*|[a-z]*ausfall|[a-z]*rohrbruch|leckage|funktionier(?:t|en)\\s+(?:(?:leider|auch|noch|immer|weiterhin|gar|ueberhaupt|schon|wieder)\\s+){0,3}nicht|(?:[a-z]*heizung[a-z]*|heizkoerper|therme|boiler|[a-z]*wasser[a-z]*|strom|gas(?:versorgung|leitung)?|aufzug|fahrstuhl|internet|telefon|netz)\\s+(?:[a-z0-9.]+\\s+){0,5}?ausgefallen|(?:[a-z]*heizung[a-z]*|heizkoerper|therme|[a-z]*wasser[a-z]*|strom|gas|aufzug|fahrstuhl|internet|netz)\\s+(?:[a-z]+\\s+){0,3}?faellt\\s+(?:[a-z]+\\s+){0,2}?aus|(?:heizung|heizkoerper|therme|warmwasser|aufzug|fahrstuhl)\\s+geht\\s+(?:[a-z]+\\s+){0,2}?nicht|heiz(?:ung|koerper)\\s+(?:[a-z]+\\s+){0,3}?(?:bleib(?:t|en)|ist|sind|wird|werden)\\s+(?:(?:immer|noch|ganz|eis|leider)\\s+){0,2}kalt|kein(?:e|en)?\\s+(?:warmwasser|warmes\\s+wasser|heisswasser|fliessendes\\s+wasser|strom|gas|heizung|internet)|(?:strom|wasser|gas|waerme|fernwaerme|versorgungs|netz)[a-z]*unterbrechung(?:en)?|(?:strom|wasser|gas)(?:sperre|abschaltung|abstellung)(?:en)?|(?:[a-z]*wasser|strom|gas|heizung)\\s+(?:[a-z0-9.]+\\s+){0,5}?abgestellt|defect(?:s|ive)?|damaged|malfunction(?:s|ing)?|not\\s+working|out\\s+of\\s+order|outage|(?:power|electricity|water|gas|heating|hot\\s+water)\\s+(?:cut|failure|interruption|shut-?off)s?|(?:heating|boiler|furnace|heat\\s+pump|water\\s+heater)\\s+(?:has\\s+|have\\s+)?(?:failed|broken\\s+down|stopped\\s+working|is\\s+(?:down|broken))|no\\s+(?:hot|running)\\s+water|(?:supply|service)\\s+interruption)\\b",
@@ -130,6 +157,36 @@
         "risk-escalation"
       ],
       "reason": "body reports a defect, damage, or an outage of heating, water, power or another supply"
+    },
+    {
+      "id": "risk-quality-notice-subject",
+      "field": "subject",
+      "pattern": "\\b(?:(?:sicherheits|qualitaets)(?:hinweis|information|info|meldung|mitteilung|warnung)(?:en)?|warnhinweis(?:e)?|(?:produkt|sicherheits)rueckruf|rueckrufaktion|freiwilliger\\s+rueckruf|(?:safety|quality)\\s+(?:notice|alert|warning|information|bulletin|issue)s?|(?:product|safety|voluntary)\\s+recall|recall\\s+notice|field\\s+(?:safety\\s+)?(?:notice|action)|(?:charge|los|batch|lot)\\s+(?:nr\\.?\\s*|no\\.?\\s*)?[a-z]{0,3}\\d[\\w-]*)\\b",
+      "weight": 2,
+      "categories": [
+        "risk-escalation"
+      ],
+      "reason": "subject names a quality, safety or recall notice, or a product batch"
+    },
+    {
+      "id": "risk-quality-batch-text",
+      "field": "text",
+      "pattern": "\\b(?:(?:charge|los|batch|lot|produktionscharge|fertigungslos)\\s+(?:nr\\.?\\s*|no\\.?\\s*)?[a-z]{0,3}\\d[\\w-]*|(?:aus|from)\\s+(?:dieser|diesem|der\\s+betroffenen|this|the\\s+affected)\\s+(?:charge|lieferung|los|batch|lot|shipment)|betroffene[nrs]?\\s+(?:geraete|teile|produkte|artikel|einheiten|charge|chargen|bauteile|oberflaechen)|affected\\s+(?:units|devices|products|parts|items|batch|batches|lots)|(?:qualitaetsmangel|qualitaetsproblem|fertigungsfehler|produktionsfehler|materialfehler)[a-z]*|(?:quality|manufacturing|production)\\s+(?:defect|fault|issue|problem)s?|fehlerhafte[nrs]?\\s+(?:teile|geraete|bauteile|ware|lieferung|charge|produkte)|(?:faulty|nonconforming|non-conforming)\\s+(?:units|parts|devices|products|batch|goods)|rueckrufaktion|(?:produkt|sicherheits)rueckruf|freiwilligen\\s+rueckruf|zurueckgerufen|(?:product|safety|voluntary)\\s+recall|recall\\s+notice|recalled)\\b",
+      "weight": 2,
+      "categories": [
+        "risk-escalation"
+      ],
+      "reason": "body names a product batch or lot, the affected units, or a recall"
+    },
+    {
+      "id": "risk-quality-remedy-text",
+      "field": "text",
+      "pattern": "\\b(?:(?:bereits|schon|noch\\s+nicht)\\s+(?:verbaute|montierte|eingebaute|installierte|verarbeitete)|(?:verbaute|montierte|eingebaute|installierte)\\s+(?:teile|geraete|einheiten|bauteile|tueren|produkte)\\s+(?:[a-z]+\\s+){0,3}?(?:pruefen|kontrollieren|tauschen|austauschen)|(?:already\\s+)?installed\\s+(?:units|devices|parts)|(?:nicht\\s+mehr|keinesfalls)\\s+(?:benutzen|verwenden|betreiben|einsetzen)|(?:benutzen|verwenden|betreiben)\\s+sie\\s+(?:[a-z]+\\s+){0,4}?nicht\\s+mehr|(?:stop|do\\s+not|don't)\\s+(?:using|use|operate|install)\\s+(?:the|this|these|any|affected)|(?:ersatz|austausch|ersatzmaterial|ersatzteile)\\s+(?:[a-z]+\\s+){0,3}?kostenlos|kostenlose[nr]?\\s+(?:ersatz|austausch)|(?:replace|exchange)\\s+(?:[a-z]+\\s+){0,3}?free\\s+of\\s+charge|free\\s+(?:of\\s+charge\\s+)?replacements?|ueberhitz[a-z]*|overheat(?:s|ing)?|brandgefahr|verletzungsgefahr|stromschlag|fire\\s+hazard|risk\\s+of\\s+(?:injury|fire|electric\\s+shock))\\b",
+      "weight": 2,
+      "categories": [
+        "risk-escalation"
+      ],
+      "reason": "body asks to check, stop using or replace a product, or names a safety hazard"
     },
     {
       "id": "risk-termination-text",
@@ -171,6 +228,13 @@
         "risk-escalation"
       ],
       "reason": "priority headers signal urgency"
+    },
+    {
+      "id": "negated-urgency-negative",
+      "field": "text",
+      "pattern": "\\b(?:eilt\\s+(?:aber\\s+|ueberhaupt\\s+|gar\\s+|absolut\\s+)?nicht|(?:ist\\s+)?(?:nicht|keineswegs)\\s+(?:so\\s+)?(?:eilig|dringend)|(?:keine|ohne)\\s+eile|keine\\s+deadline|kein\\s+stress|nichts\\s+dringendes|(?:no|absolutely\\s+no)\\s+(?:rush|hurry|deadline)|no\\s+need\\s+to\\s+(?:rush|hurry)|not\\s+(?:urgent|in\\s+a\\s+hurry))\\b",
+      "weight": -3,
+      "reason": "body says there is no rush or no deadline"
     },
     {
       "id": "bulk-negative",

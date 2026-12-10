@@ -176,5 +176,47 @@
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     }
+  },
+  {
+    "id": "daily-gruss-bis-dahin",
+    "why": "personal note that ends with an until-then sign-off and names a weekday",
+    "message": {
+      "uid": 3009,
+      "messageId": "<CAB-gruss-5@mail.example>",
+      "from": ["Tante Ilse <ilse.berghof@mail.example>"],
+      "to": ["nina.berghof@mail.example"],
+      "subject": "Samstag",
+      "date": "2026-12-04T17:22:00+01:00",
+      "text": "Liebe Nina,\n\nich freue mich schon auf Samstag, der Kuchen ist bestellt. Bis dahin, liebe Grüße\nIlse",
+      "headers": [
+        { "key": "From", "value": "Tante Ilse <ilse.berghof@mail.example>" },
+        { "key": "To", "value": "nina.berghof@mail.example" },
+        { "key": "Subject", "value": "Samstag" },
+        { "key": "Date", "value": "Fri, 04 Dec 2026 17:22:00 +0100" },
+        { "key": "Message-ID", "value": "<CAB-gruss-5@mail.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "daily-chat-let-me-know-anything",
+    "why": "English personal note with a weekday and a let-me-know-if-you-need-anything line",
+    "message": {
+      "uid": 3010,
+      "messageId": "<CAD-chat-12@mail.example>",
+      "from": ["Sam <sam.whitlock@mail.example>"],
+      "to": ["alex.whitlock@mail.example"],
+      "subject": "Sunday lunch",
+      "date": "2026-12-05T10:02:00+01:00",
+      "text": "Hi Alex,\n\nlooking forward to Sunday lunch, I'll bring the salad. Let me know if you need anything else.\n\nSam",
+      "headers": [
+        { "key": "From", "value": "Sam <sam.whitlock@mail.example>" },
+        { "key": "To", "value": "alex.whitlock@mail.example" },
+        { "key": "Subject", "value": "Sunday lunch" },
+        { "key": "Date", "value": "Sat, 05 Dec 2026 10:02:00 +0100" },
+        { "key": "Message-ID", "value": "<CAD-chat-12@mail.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
   }
 ]

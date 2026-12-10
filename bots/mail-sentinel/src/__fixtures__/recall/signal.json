@@ -545,5 +545,215 @@
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     }
+  },
+  {
+    "id": "signal-soft-anfrage-illustration",
+    "why": "soft inquiry whether a freelancer wants a job, with a free time frame to answer",
+    "message": {
+      "uid": 1027,
+      "messageId": "<anfrage-0412@verlag-lindenblatt.example>",
+      "from": ["Mareike Sander <m.sander@verlag-lindenblatt.example>"],
+      "to": ["post@atelier-wolkenweit.example"],
+      "subject": "Illustrationen für eine Kinderbuchreihe",
+      "date": "2026-12-02T09:14:00+01:00",
+      "text": "Guten Tag Frau Wolkenweit,\n\nwir planen für den Herbst eine Kinderbuchreihe über Tiere am Fluss und suchen dafür eine Illustratorin. Ihre Arbeiten für das Naturkundemuseum haben uns sehr gefallen.\n\nHätten Sie grundsätzlich Interesse? Es ginge um drei Bände mit je etwa zwanzig Bildern. Geben Sie uns gern bis Ende nächster Woche Bescheid, dann stimmen wir den Zeitplan mit der Druckerei ab.\n\nHerzliche Grüße\nMareike Sander\nProgrammleitung, Verlag Lindenblatt",
+      "headers": [
+        { "key": "From", "value": "Mareike Sander <m.sander@verlag-lindenblatt.example>" },
+        { "key": "To", "value": "post@atelier-wolkenweit.example" },
+        { "key": "Subject", "value": "Illustrationen für eine Kinderbuchreihe" },
+        { "key": "Date", "value": "Wed, 02 Dec 2026 09:14:00 +0100" },
+        { "key": "Message-ID", "value": "<anfrage-0412@verlag-lindenblatt.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "signal-soft-wahl-buero-du",
+    "why": "informal question which of two options to take, answer wanted in the next days",
+    "message": {
+      "uid": 1028,
+      "messageId": "<CAF-buero-77@mail.example>",
+      "from": ["Jonas <jonas.brandner@mail.example>"],
+      "to": ["lea.kranich@mail.example"],
+      "subject": "Büro ab Februar",
+      "date": "2026-12-03T18:40:00+01:00",
+      "text": "Hi Lea,\n\nich hab mir beide Büros angeschaut. Das in der Mühlengasse ist kleiner, aber hell, das am Hafen hat einen Besprechungsraum, kostet aber mehr.\n\nWelche Variante wäre dir lieber? Sag mir bitte innerhalb der nächsten Tage Bescheid, die Vermieterin will bald eine Zusage.\n\nLG Jonas",
+      "headers": [
+        { "key": "From", "value": "Jonas <jonas.brandner@mail.example>" },
+        { "key": "To", "value": "lea.kranich@mail.example" },
+        { "key": "Subject", "value": "Büro ab Februar" },
+        { "key": "Date", "value": "Thu, 03 Dec 2026 18:40:00 +0100" },
+        { "key": "Message-ID", "value": "<CAF-buero-77@mail.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "signal-soft-request-english",
+    "why": "English soft request to say whether a studio is open to a project, with a time frame",
+    "message": {
+      "uid": 1029,
+      "messageId": "<b81f-22c0@northfield-events.example>",
+      "from": ["Clara Penrose <clara@northfield-events.example>"],
+      "to": ["hello@studio-ashgrove.example"],
+      "subject": "Spring trade fair stand",
+      "date": "2026-12-04T11:05:00+01:00",
+      "text": "Hi Tom,\n\nwe are planning our stand for the spring trade fair and would like to work with a local studio on the graphics this time.\n\nWould you be open to a short project like this? Please let us know by the end of next week, so we can book the print slots in time.\n\nBest regards,\nClara Penrose\nNorthfield Events",
+      "headers": [
+        { "key": "From", "value": "Clara Penrose <clara@northfield-events.example>" },
+        { "key": "To", "value": "hello@studio-ashgrove.example" },
+        { "key": "Subject", "value": "Spring trade fair stand" },
+        { "key": "Date", "value": "Fri, 04 Dec 2026 11:05:00 +0100" },
+        { "key": "Message-ID", "value": "<b81f-22c0@northfield-events.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "signal-qualitaet-sicherheitsinformation",
+    "why": "supplier safety information about a charger batch, with stop-using advice and free exchange",
+    "message": {
+      "uid": 1030,
+      "messageId": "<qs-2026-118@ladetechnik-feldmark.example>",
+      "from": ["Qualitätssicherung Ladetechnik Feldmark <qs@ladetechnik-feldmark.example>"],
+      "to": ["einkauf@elektro-sturm.example"],
+      "subject": "Sicherheitsinformation: Ladegeräte LG 12 aus Charge B-2207",
+      "date": "2026-12-01T14:22:00+01:00",
+      "text": "Sehr geehrte Damen und Herren,\n\nbei Ladegeräten des Typs LG 12 aus Charge B-2207 kann sich die Kabeldurchführung lösen. Nach unseren Lieferdaten haben Sie 60 Stück aus dieser Charge erhalten.\n\nBitte verwenden Sie betroffene Geräte nicht mehr und geben Sie sie nicht an Ihre Kunden weiter. Den Austausch übernehmen wir kostenlos.\n\nMit freundlichen Grüßen\nQualitätssicherung\nLadetechnik Feldmark GmbH",
+      "headers": [
+        { "key": "From", "value": "Qualitätssicherung Ladetechnik Feldmark <qs@ladetechnik-feldmark.example>" },
+        { "key": "To", "value": "einkauf@elektro-sturm.example" },
+        { "key": "Subject", "value": "Sicherheitsinformation: Ladegeräte LG 12 aus Charge B-2207" },
+        { "key": "Date", "value": "Tue, 01 Dec 2026 14:22:00 +0100" },
+        { "key": "Message-ID", "value": "<qs-2026-118@ladetechnik-feldmark.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "signal-qualitaet-weiterleitung-ohne-hinweis",
+    "why": "forwarded supplier note about faulty valves; the subject carries no quality word",
+    "message": {
+      "uid": 1031,
+      "messageId": "<fw-3391@sanitaer-kolbeck.example>",
+      "from": ["Rainer Kolbeck <rainer@sanitaer-kolbeck.example>"],
+      "to": ["buero@sanitaer-kolbeck.example"],
+      "subject": "WG: Info zu Ihrer Bestellung 55120",
+      "date": "2026-12-07T07:58:00+01:00",
+      "text": "Schau mal, betrifft das unsere Baustelle im Ahornweg?\nR.\n\n-------- Weitergeleitete Nachricht --------\nVon: Armaturen Tessin\nBetreff: Info zu Ihrer Bestellung 55120\n\nGuten Tag,\n\nin der Produktionscharge 5531 unserer Eckventile sind fehlerhafte Teile aufgetreten: Die Dichtung kann nach einigen Monaten nachgeben. Bitte prüfen Sie bereits verbaute Ventile aus dieser Lieferung.\n\nFreundliche Grüße\nArmaturen Tessin",
+      "headers": [
+        { "key": "From", "value": "Rainer Kolbeck <rainer@sanitaer-kolbeck.example>" },
+        { "key": "To", "value": "buero@sanitaer-kolbeck.example" },
+        { "key": "Subject", "value": "WG: Info zu Ihrer Bestellung 55120" },
+        { "key": "Date", "value": "Mon, 07 Dec 2026 07:58:00 +0100" },
+        { "key": "Message-ID", "value": "<fw-3391@sanitaer-kolbeck.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "signal-recall-notice-english",
+    "why": "English voluntary recall of a ladder model with affected units and a stop-using advice",
+    "message": {
+      "uid": 1032,
+      "messageId": "<recall-0091@highstep-tools.example>",
+      "from": ["Highstep Tools Customer Care <care@highstep-tools.example>"],
+      "to": ["orders@brightwood-joinery.example"],
+      "subject": "Voluntary recall: aluminium step ladder AL-5",
+      "date": "2026-12-08T10:30:00+01:00",
+      "text": "Dear customer,\n\nwe are recalling the aluminium step ladder AL-5 sold since last spring. A rivet on the top step can shear off under load.\n\nOur records show that your company bought four affected units. Please stop using these ladders and keep them out of reach of your team. We will send a free replacement for each one.\n\nKind regards,\nCustomer Care\nHighstep Tools",
+      "headers": [
+        { "key": "From", "value": "Highstep Tools Customer Care <care@highstep-tools.example>" },
+        { "key": "To", "value": "orders@brightwood-joinery.example" },
+        { "key": "Subject", "value": "Voluntary recall: aluminium step ladder AL-5" },
+        { "key": "Date", "value": "Tue, 08 Dec 2026 10:30:00 +0100" },
+        { "key": "Message-ID", "value": "<recall-0091@highstep-tools.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "signal-qualitaetsmeldung-zerlegte-umlaute",
+    "why": "quality notice written with decomposed umlauts in subject and body",
+    "message": {
+      "uid": 1033,
+      "messageId": "<qm-7781@heiztechnik-ruehl.example>",
+      "from": ["Kundendienst Heiztechnik Rühl <service@heiztechnik-ruehl.example>"],
+      "to": ["info@haustechnik-moll.example"],
+      "subject": "Qualitätsmeldung Thermostatköpfe",
+      "date": "2026-12-09T08:45:00+01:00",
+      "text": "Guten Tag,\n\nbei einem Teil unserer Thermostatköpfe kann die Elektronik überhitzen. Bitte benutzen Sie die Geräte aus Ihrer letzten Lieferung nicht mehr, bis wir sie geprüft haben. Ersatz liefern wir kostenlos.\n\nFreundliche Grüße\nKundendienst Heiztechnik Rühl",
+      "headers": [
+        { "key": "From", "value": "Kundendienst Heiztechnik Rühl <service@heiztechnik-ruehl.example>" },
+        { "key": "To", "value": "info@haustechnik-moll.example" },
+        { "key": "Subject", "value": "Qualitätsmeldung Thermostatköpfe" },
+        { "key": "Date", "value": "Wed, 09 Dec 2026 08:45:00 +0100" },
+        { "key": "Message-ID", "value": "<qm-7781@heiztechnik-ruehl.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "signal-anteil-ueberweisen-du",
+    "why": "informal request to send a share of an advance; no money word in the subject",
+    "message": {
+      "uid": 1034,
+      "messageId": "<CAE-ostsee-19@mail.example>",
+      "from": ["Mia <mia.holler@mail.example>"],
+      "to": ["ben.ostwald@mail.example"],
+      "subject": "Ostsee im Sommer",
+      "date": "2026-12-05T20:12:00+01:00",
+      "text": "Hey Ben,\n\ndie Ferienwohnung an der Ostsee ist gebucht, ich habe die Anzahlung für uns alle ausgelegt. Kannst du mir deinen Teil, also 120 €, bis Ende der Woche schicken? Sonst wird es mit meiner Miete knapp.\n\nBis bald\nMia",
+      "headers": [
+        { "key": "From", "value": "Mia <mia.holler@mail.example>" },
+        { "key": "To", "value": "ben.ostwald@mail.example" },
+        { "key": "Subject", "value": "Ostsee im Sommer" },
+        { "key": "Date", "value": "Sat, 05 Dec 2026 20:12:00 +0100" },
+        { "key": "Message-ID", "value": "<CAE-ostsee-19@mail.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "signal-kaution-noch-nicht-eingegangen",
+    "why": "course deposit not received; asks whether the place should be kept, with a time frame",
+    "message": {
+      "uid": 1035,
+      "messageId": "<kurs-8812@toepferei-am-bach.example>",
+      "from": ["Töpferei am Bach <kurse@toepferei-am-bach.example>"],
+      "to": ["h.lindqvist@post.example"],
+      "subject": "Ihr Platz im Wochenendkurs",
+      "date": "2026-12-06T09:20:00+01:00",
+      "text": "Guten Tag Frau Lindqvist,\n\nIhre Anzahlung für den Wochenendkurs ist bei uns noch nicht eingegangen. Wir halten Ihnen den Platz gern noch frei.\n\nSagen Sie uns doch bis Mitte nächster Woche, ob Sie den Platz behalten möchten.\n\nViele Grüße\nTöpferei am Bach",
+      "headers": [
+        { "key": "From", "value": "Töpferei am Bach <kurse@toepferei-am-bach.example>" },
+        { "key": "To", "value": "h.lindqvist@post.example" },
+        { "key": "Subject", "value": "Ihr Platz im Wochenendkurs" },
+        { "key": "Date", "value": "Sun, 06 Dec 2026 09:20:00 +0100" },
+        { "key": "Message-ID", "value": "<kurs-8812@toepferei-am-bach.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "signal-payment-on-hold-english",
+    "why": "English note that a payment is on hold until a document arrives, with a time frame",
+    "message": {
+      "uid": 1036,
+      "messageId": "<ap-55102@harbourline-retail.example>",
+      "from": ["Accounts Payable <ap@harbourline-retail.example>"],
+      "to": ["billing@kestrel-translations.example"],
+      "subject": "Missing tax number",
+      "date": "2026-12-07T13:10:00+01:00",
+      "text": "Hello,\n\nyour payment is currently on hold because the tax number is missing from the documents we received. Could you send us an updated copy within the next week? Otherwise it will only go out with the following run.\n\nThanks,\nAccounts Payable\nHarbourline Retail",
+      "headers": [
+        { "key": "From", "value": "Accounts Payable <ap@harbourline-retail.example>" },
+        { "key": "To", "value": "billing@kestrel-translations.example" },
+        { "key": "Subject", "value": "Missing tax number" },
+        { "key": "Date", "value": "Mon, 07 Dec 2026 13:10:00 +0100" },
+        { "key": "Message-ID", "value": "<ap-55102@harbourline-retail.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
   }
 ]

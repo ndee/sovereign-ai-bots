@@ -263,5 +263,110 @@
         { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
       ]
     }
+  },
+  {
+    "id": "noise-vereinsnews-anmeldeschluss",
+    "why": "club news with a sign-up date at the end of the month and nothing asked of the reader",
+    "message": {
+      "uid": 2013,
+      "messageId": "<vn-1226@ruderclub-weidenau.example>",
+      "from": ["Ruderclub Weidenau <vorstand@ruderclub-weidenau.example>"],
+      "to": ["mitglieder@ruderclub-weidenau.example"],
+      "subject": "Neues aus dem Bootshaus",
+      "date": "2026-12-02T19:00:00+01:00",
+      "text": "Liebe Mitglieder,\n\ndas Bootshaus bekommt neue Fenster, und der Kraftraum ist wieder offen. Die Anmeldung für das Winterfest läuft noch bis Ende des Monats über die Liste am Schwarzen Brett.\n\nSportliche Grüße\nEuer Vorstand",
+      "headers": [
+        { "key": "From", "value": "Ruderclub Weidenau <vorstand@ruderclub-weidenau.example>" },
+        { "key": "To", "value": "mitglieder@ruderclub-weidenau.example" },
+        { "key": "Subject", "value": "Neues aus dem Bootshaus" },
+        { "key": "Date", "value": "Wed, 02 Dec 2026 19:00:00 +0100" },
+        { "key": "Message-ID", "value": "<vn-1226@ruderclub-weidenau.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "noise-kassenbeleg-versand",
+    "why": "shop receipt that names a dispatch time frame and an amount",
+    "message": {
+      "uid": 2014,
+      "messageId": "<beleg-44810@papierwerk-elmshorn.example>",
+      "from": ["Papierwerk Elmshorn <shop@papierwerk-elmshorn.example>"],
+      "to": ["kundin@post.example"],
+      "subject": "Ihr Kassenbeleg",
+      "date": "2026-12-03T15:41:00+01:00",
+      "text": "Vielen Dank für Ihren Einkauf!\n\nSumme: 48,90 €\nBezahlt mit Karte.\n\nDie bestellten Kalender versenden wir innerhalb von zwei Tagen.\n\nIhr Papierwerk Elmshorn",
+      "headers": [
+        { "key": "From", "value": "Papierwerk Elmshorn <shop@papierwerk-elmshorn.example>" },
+        { "key": "To", "value": "kundin@post.example" },
+        { "key": "Subject", "value": "Ihr Kassenbeleg" },
+        { "key": "Date", "value": "Thu, 03 Dec 2026 15:41:00 +0100" },
+        { "key": "Message-ID", "value": "<beleg-44810@papierwerk-elmshorn.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "noise-besprechungsnotizen",
+    "why": "meeting notes that mention a time frame but ask nothing of the reader",
+    "message": {
+      "uid": 2015,
+      "messageId": "<protokoll-41@agentur-nordlicht.example>",
+      "from": ["Svenja Rautenberg <svenja@agentur-nordlicht.example>"],
+      "to": ["team@agentur-nordlicht.example"],
+      "subject": "Notizen aus der Teamrunde",
+      "date": "2026-12-04T16:30:00+01:00",
+      "text": "Hallo zusammen,\n\nhier die Notizen von heute Vormittag:\n- Die neue Website ist online, das Feedback war gut.\n- Kai übernimmt die Pflege der Bildarchive.\n- In den nächsten Wochen räumen wir das Lager auf.\n\nGrüße\nSvenja",
+      "headers": [
+        { "key": "From", "value": "Svenja Rautenberg <svenja@agentur-nordlicht.example>" },
+        { "key": "To", "value": "team@agentur-nordlicht.example" },
+        { "key": "Subject", "value": "Notizen aus der Teamrunde" },
+        { "key": "Date", "value": "Fri, 04 Dec 2026 16:30:00 +0100" },
+        { "key": "Message-ID", "value": "<protokoll-41@agentur-nordlicht.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "noise-kaffee-neue-charge",
+    "why": "coffee roaster newsletter that names a new batch, without any notice or advice",
+    "message": {
+      "uid": 2016,
+      "messageId": "<news-1209@roesterei-fichtenhof.example>",
+      "from": ["Rösterei Fichtenhof <hallo@roesterei-fichtenhof.example>"],
+      "to": ["kunde@post.example"],
+      "subject": "Frisch geröstet: unsere Winterbohne",
+      "date": "2026-12-09T08:00:00+01:00",
+      "text": "Hallo,\n\nunsere Winterbohne ist zurück, diesmal aus der Ernte-Charge 2026 einer kleinen Kooperative. Sie schmeckt nach Nuss und dunkler Schokolade.\n\nSchauen Sie gern im Laden vorbei.\nIhre Rösterei Fichtenhof",
+      "headers": [
+        { "key": "From", "value": "Rösterei Fichtenhof <hallo@roesterei-fichtenhof.example>" },
+        { "key": "To", "value": "kunde@post.example" },
+        { "key": "Subject", "value": "Frisch geröstet: unsere Winterbohne" },
+        { "key": "Date", "value": "Wed, 09 Dec 2026 08:00:00 +0100" },
+        { "key": "Message-ID", "value": "<news-1209@roesterei-fichtenhof.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
+  },
+  {
+    "id": "noise-feedback-no-rush",
+    "why": "English feedback request from a tool vendor that says there is no rush",
+    "message": {
+      "uid": 2017,
+      "messageId": "<fb-2291@notewell.example>",
+      "from": ["Notewell <team@notewell.example>"],
+      "to": ["user@mail.example"],
+      "subject": "Quick question about the new editor",
+      "date": "2026-12-08T12:00:00+01:00",
+      "text": "Hello,\n\nyou have been using the new editor in Notewell for a month now. If you have a moment, tell us what you think of it by replying to this mail. No rush at all, it only helps us plan the next version.\n\nCheers,\nThe Notewell team",
+      "headers": [
+        { "key": "From", "value": "Notewell <team@notewell.example>" },
+        { "key": "To", "value": "user@mail.example" },
+        { "key": "Subject", "value": "Quick question about the new editor" },
+        { "key": "Date", "value": "Tue, 08 Dec 2026 12:00:00 +0100" },
+        { "key": "Message-ID", "value": "<fb-2291@notewell.example>" },
+        { "key": "Content-Type", "value": "text/plain; charset=utf-8" }
+      ]
+    }
   }
 ]
