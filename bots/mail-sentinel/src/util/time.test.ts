@@ -3,6 +3,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { loadGolden } from "../__fixtures__/load.js";
 import {
   clampLimit,
+  formatBerlinDateTime,
   formatConfidenceLabel,
   formatLocalDateTime,
   isSameLocalDay,
@@ -138,5 +139,16 @@ describe("util/time > formatLocalDateTime", () => {
   it("renders an instant as the local day and minute", () => {
     const value = new Date(2026, 3, 8, 7, 5, 30);
     expect(formatLocalDateTime(value.toISOString())).toBe("2026-04-08 07:05");
+  });
+});
+
+describe("util/time > formatBerlinDateTime", () => {
+  it("renders winter and summer instants in Berlin time under any runner timezone", () => {
+    expect(formatBerlinDateTime(new Date("2026-12-25T15:05:00.000Z"))).toBe("Fr 25.12., 16:05");
+    expect(formatBerlinDateTime(new Date("2026-07-01T15:05:00.000Z"))).toBe("Mi 01.07., 17:05");
+  });
+
+  it("rolls over to the next Berlin day and writes midnight as 00", () => {
+    expect(formatBerlinDateTime(new Date("2026-12-31T23:07:00.000Z"))).toBe("Fr 01.01., 00:07");
   });
 });

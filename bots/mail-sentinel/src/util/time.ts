@@ -53,6 +53,26 @@ export const formatLocalDateTime = (iso: string): string => {
   )}:${pad2(date.getMinutes())}`;
 };
 
+const BERLIN_DATE_TIME = new Intl.DateTimeFormat("de-DE", {
+  timeZone: "Europe/Berlin",
+  weekday: "short",
+  day: "2-digit",
+  month: "2-digit",
+  hour: "2-digit",
+  minute: "2-digit",
+  hourCycle: "h23",
+});
+
+/** `Fr 26.12., 16:05` in Europe/Berlin, whatever time zone the device runs in. */
+export const formatBerlinDateTime = (date: Date): string => {
+  const parts = Object.fromEntries(
+    BERLIN_DATE_TIME.formatToParts(date).map((part) => [part.type, part.value]),
+  );
+  // Whether the short weekday carries a dot ("Fr." or "Fr") depends on the ICU version.
+  const weekday = String(parts.weekday).replace(".", "");
+  return `${weekday} ${parts.day}.${parts.month}., ${parts.hour}:${parts.minute}`;
+};
+
 export const formatConfidenceLabel = (confidence: unknown): string => {
   if (typeof confidence !== "number") {
     return "unknown";

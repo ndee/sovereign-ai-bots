@@ -119,6 +119,7 @@ Each classified message includes:
 - **Zone + category** — rendered together on one compact line, e.g. `RED · Risk / Escalation`
 - **Subject** — shown as the headline, not as a labelled `Subject:` field
 - **From** — normalized operator-facing sender display (display name when present, otherwise the email localpart)
+- **eingegangen** — when the mail arrived, in Europe/Berlin time, e.g. `eingegangen: Fr 25.12., 16:05`; a reminder keeps the original time. If the mailbox reports no date, the scan time is shown and marked `(Scan-Zeit, Eingangszeit unbekannt)`
 - **Why it matters** — short explanation of the routing decision
 - **Confidence** — model confidence in the classification
 - **Feedback** — operator action to refine future routing; digest follow-ups reference the visible item by subject or sender

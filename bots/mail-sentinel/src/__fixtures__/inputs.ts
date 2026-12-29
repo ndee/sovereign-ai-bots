@@ -167,6 +167,7 @@ export const sampleAlert = {
   fromAddress: "alice@example.com",
   why: "invoice due today",
   sentAt: "2026-04-08T08:00:00.000Z",
+  receivedAt: "2026-04-08T07:45:00.000Z",
   confidence: 85,
   messageId: "<abc@ex>",
   feedbackState: "pending" as const,

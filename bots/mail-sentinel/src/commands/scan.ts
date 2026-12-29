@@ -827,6 +827,7 @@ export const scan = async (
           toAddresses: parsed.toAddresses,
           why: buildUserFacingWhy(zoneDecision, llmResult),
           ...(excerpt === undefined ? {} : { excerpt }),
+          ...(parsed.date === undefined ? {} : { receivedAt: parsed.date }),
           sentAt: scanAt,
           score: scored.score,
           adjustedScore: zoneDecision.adjustedScore,

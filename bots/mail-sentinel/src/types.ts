@@ -128,6 +128,9 @@ export interface StoredAlert {
    * message had no snippet) simply render without an excerpt block.
    */
   excerpt?: string | undefined;
+  /** When the mail reached the mailbox. Absent when the mail tool gave no date. */
+  receivedAt?: string | undefined;
+  /** When the scan raised this alert, not when the mail arrived. */
   sentAt: string;
   score?: number | undefined;
   adjustedScore?: number | undefined;
@@ -192,6 +195,7 @@ export interface AlertSummary {
   from: string;
   why: string;
   sentAt: string;
+  receivedAt?: string | undefined;
   confidence?: number | undefined;
   messageId?: string | undefined;
   feedbackState?: FeedbackState | undefined;
