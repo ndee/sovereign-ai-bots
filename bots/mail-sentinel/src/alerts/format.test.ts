@@ -509,3 +509,54 @@ describe("alerts/format display labels", () => {
     expect(zoneLabel(undefined)).toBe("RED");
   });
 });
+
+describe("alerts/format > received time", () => {
+  const received = { ...sampleAlert, receivedAt: "2026-12-25T15:05:00.000Z" };
+  const TEXT = "\neingegangen: Fr 25.12., 16:05\n";
+  const HTML = "<strong>eingegangen:</strong> Fr 25.12., 16:05<br>";
+
+  it.each(["new-alert", "late"] as const)("shows it on a red alert (%s)", (kind) => {
+    const message = buildRedAlertMessage(received, kind);
+    expect(message.body).toContain(TEXT);
+    expect(message.formattedBody).toContain(HTML);
+  });
+
+  it("shows it on a red alert that carries an excerpt", () => {
+    const message = buildRedAlertMessage({ ...received, excerpt: "Please pay." }, "new-alert");
+    expect(message.body).toContain(TEXT);
+    expect(message.formattedBody).toContain(HTML);
+  });
+
+  it("keeps the original received time on a reminder", () => {
+    const message = buildRedAlertMessage(
+      { ...received, lastReminderAt: "2026-12-25T20:00:00.000Z" },
+      "reminder",
+    );
+    expect(message.body).toContain(TEXT);
+    expect(message.formattedBody).toContain(HTML);
+  });
+
+  it("shows each digest item's own received time", () => {
+    const message = buildDigestMessage(
+      [received, { ...received, receivedAt: "2026-12-26T08:30:00.000Z" }],
+      "12h",
+    );
+    expect(message.body.match(/^eingegangen: .*$/gmu)).toEqual([
+      "eingegangen: Fr 25.12., 16:05",
+      "eingegangen: Sa 26.12., 09:30",
+    ]);
+    expect(message.formattedBody).toContain(HTML);
+    expect(message.formattedBody).toContain("<strong>eingegangen:</strong> Sa 26.12., 09:30<br>");
+  });
+
+  it.each([
+    undefined,
+    "not-a-date",
+  ])("falls back to the marked scan time when the received date is %s", (receivedAt) => {
+    const alert = { ...sampleAlert, receivedAt, lastReminderAt: "2026-04-08T12:00:00.000Z" };
+    const marked = "eingegangen: Mi 08.04., 10:00 (Scan-Zeit, Eingangszeit unbekannt)";
+    expect(buildRedAlertMessage(alert, "new-alert").body).toContain(marked);
+    expect(buildRedAlertMessage(alert, "reminder").body).toContain(marked);
+    expect(buildDigestMessage([alert], "12h").body).toContain(marked);
+  });
+});

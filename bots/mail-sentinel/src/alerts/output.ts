@@ -17,7 +17,7 @@ import type {
 } from "../types.js";
 import { formatConfidenceLabel } from "../util/time.js";
 import { formatSignalChip } from "./evidence.js";
-import { describeReviewStatus, formatAlertLine } from "./format.js";
+import { describeReviewStatus, formatAlertLine, formatReceivedLine } from "./format.js";
 
 export interface ScanResult {
   configured: boolean;
@@ -186,7 +186,7 @@ export const formatDigestResult = (result: DigestResult): string => {
   }
   return [
     `Amber digest queue (${String(result.alerts.length)} item(s)):`,
-    ...result.alerts.map((alert) => formatAlertLine(alert)),
+    ...result.alerts.map((alert) => `${formatAlertLine(alert)} | ${formatReceivedLine(alert)}`),
   ].join("\n");
 };
 

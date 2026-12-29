@@ -669,6 +669,37 @@ describe("commands/scan", () => {
     expect(runtime.state.messages["msg:<m1@ex>"]?.date).toBe("2026-04-08T11:00:00.000Z");
   });
 
+  it("shows the mail's received date on the red alert and again on its reminder", async () => {
+    const runtime = setupRuntimeForScan();
+    runtime.readMail = async () => ({
+      message: {
+        uid: 10,
+        messageId: "<m1@ex>",
+        from: ["Alice <alice@example.com>"],
+        subject: "Invoice #1",
+        text: "Please pay $500 for invoice.",
+        date: "2026-04-08T11:00:00.000Z",
+        headers: [],
+      },
+    });
+    const send = vi.spyOn(runtime, "sendMatrixRoomMessage");
+    const received = expect.objectContaining({
+      body: expect.stringContaining("eingegangen: Mi 08.04., 13:00\n"),
+    });
+    const result = await scan({ instance: "ms-core" });
+    expect(result.redAlertsSent).toBe(1);
+    expect(send).toHaveBeenCalledTimes(1);
+    expect(send).toHaveBeenLastCalledWith(received);
+
+    const alert = runtime.state.alerts[0] as StoredAlert;
+    alert.reminderDueAt = "2026-04-08T16:00:00.000Z";
+    vi.setSystemTime(new Date("2026-04-08T16:00:00.000Z"));
+    runtime.searchMail = async () => ({ messages: [] });
+    expect((await scan({ instance: "ms-core" })).remindersSent).toBe(1);
+    expect(send).toHaveBeenCalledTimes(2);
+    expect(send).toHaveBeenLastCalledWith(received);
+  });
+
   it("preserves an existing alertId on a known message", async () => {
     const runtime = setupRuntimeForScan();
     // Seed a known message with an existing alertId so line 172 is hit.

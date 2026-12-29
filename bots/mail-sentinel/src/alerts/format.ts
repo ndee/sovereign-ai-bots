@@ -1,6 +1,6 @@
 import { CATEGORY_LABELS } from "../constants.js";
 import type { AlertSummary, ReviewRetryStatus, StoredAlert } from "../types.js";
-import { formatConfidenceLabel, formatLocalDateTime } from "../util/time.js";
+import { formatBerlinDateTime, formatConfidenceLabel, formatLocalDateTime } from "../util/time.js";
 import { formatSignalChip } from "./evidence.js";
 import { deriveShortRef } from "./short-ref.js";
 
@@ -144,6 +144,23 @@ const renderExcerptLines = (excerpt: string): string[] =>
 const renderExcerptHtml = (excerpt: string): string =>
   `<blockquote>${excerpt.split("\n").map(escapeHtml).join("<br>")}</blockquote>`;
 
+const RECEIVED_LABEL = "eingegangen:";
+
+// The mail tool omits the date when the server gave none. The scan time then
+// stands in, marked, so it is never mistaken for the mail's own arrival.
+const formatReceivedTime = (alert: Pick<StoredAlert, "receivedAt" | "sentAt">): string => {
+  const received = new Date(alert.receivedAt ?? Number.NaN);
+  return Number.isNaN(received.getTime())
+    ? `${formatBerlinDateTime(new Date(alert.sentAt))} (Scan-Zeit, Eingangszeit unbekannt)`
+    : formatBerlinDateTime(received);
+};
+
+export const formatReceivedLine = (alert: Pick<StoredAlert, "receivedAt" | "sentAt">): string =>
+  `${RECEIVED_LABEL} ${formatReceivedTime(alert)}`;
+
+const formatReceivedHtml = (alert: Pick<StoredAlert, "receivedAt" | "sentAt">): string =>
+  `<strong>${RECEIVED_LABEL}</strong> ${escapeHtml(formatReceivedTime(alert))}<br>`;
+
 export const formatAlertLine = (
   alert: Pick<StoredAlert, "alertId" | "shortRef" | "zone" | "category" | "from" | "subject">,
 ): string =>
@@ -164,6 +181,7 @@ export const mapAlertToSummary = (
   from: alert.from,
   why: alert.why,
   sentAt: kind === "reminder" ? (alert.lastReminderAt ?? alert.sentAt) : alert.sentAt,
+  ...(alert.receivedAt === undefined ? {} : { receivedAt: alert.receivedAt }),
   ...(typeof alert.confidence === "number" ? { confidence: alert.confidence } : {}),
   ...(alert.messageId === undefined ? {} : { messageId: alert.messageId }),
   ...(alert.feedbackState === "pending" ? {} : { feedbackState: alert.feedbackState }),
@@ -197,6 +215,7 @@ export const buildRedAlertMessage = (alert: StoredAlert, kind: AlertKind): Matri
     `${ref} ${subject}`,
     "",
     `From: ${sender}`,
+    formatReceivedLine(alert),
     `Why it matters: ${alert.why}`,
     ...(excerpt === undefined ? [] : ["", ...renderExcerptLines(excerpt)]),
     ...(signals === undefined ? [] : [`Signals: ${signals}`]),
@@ -230,6 +249,7 @@ export const buildRedAlertMessage = (alert: StoredAlert, kind: AlertKind): Matri
       ? [
           "<p>",
           `<strong>From:</strong> ${escapeHtml(sender)}<br>`,
+          formatReceivedHtml(alert),
           `<strong>Why it matters:</strong> ${escapeHtml(alert.why)}<br>`,
           ...signalsHtmlLine,
           confidenceHtml,
@@ -238,6 +258,7 @@ export const buildRedAlertMessage = (alert: StoredAlert, kind: AlertKind): Matri
       : [
           "<p>",
           `<strong>From:</strong> ${escapeHtml(sender)}<br>`,
+          formatReceivedHtml(alert),
           `<strong>Why it matters:</strong> ${escapeHtml(alert.why)}`,
           "</p>",
           renderExcerptHtml(excerpt),
@@ -302,6 +323,7 @@ export const buildDigestMessage = (
       "",
       `${position}. ${ref} ${subject}`,
       `From: ${sender}`,
+      formatReceivedLine(alert),
       confidence,
       ...(review === undefined ? [] : [`Review: ${review}`]),
       `Why it matters: ${alert.why}`,
@@ -316,6 +338,7 @@ export const buildDigestMessage = (
       "<p>",
       `<strong>${position}.</strong> <code>${escapeHtml(ref)}</code> <strong>${escapeHtml(subject)}</strong><br>`,
       `<strong>From:</strong> ${escapeHtml(sender)}<br>`,
+      formatReceivedHtml(alert),
       `${escapeHtml(confidence)}<br>`,
       ...(review === undefined ? [] : [`<strong>Review:</strong> ${escapeHtml(review)}<br>`]),
       `<strong>Why it matters:</strong> ${escapeHtml(alert.why)}${
