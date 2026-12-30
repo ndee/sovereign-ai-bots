@@ -14,6 +14,13 @@ Individual bot packages (under `bots/`) carry their own version field in each
 `sovereign-bot.json`. Those versions evolve independently of this catalog-level
 version.
 
+## [2.9.0](https://github.com/ndee/sovereign-ai-bots/compare/v2.8.1...v2.9.0) (2026-12-30)
+
+
+### Features
+
+* **mail-sentinel:** show when the mail arrived in alerts, reminders and the digest ([#209](https://github.com/ndee/sovereign-ai-bots/issues/209)) ([4849ae4](https://github.com/ndee/sovereign-ai-bots/commit/4849ae4363cfdc0e60269abb015907d6e611809c))
+
 ## [2.8.1](https://github.com/ndee/sovereign-ai-bots/compare/v2.8.0...v2.8.1) (2026-11-30)
 
 
